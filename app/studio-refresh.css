@@ -432,3 +432,11 @@ h1, h2, h3, h4 { font-weight: 500; }
 .contact-hero > .wrap { text-align: center; }
 .contact-hero .lede { margin-inline: auto; }
 .about-hero h1 { font-size: clamp(36px, 4.8vw, 72px); }
+/* Strong contrast for icon circles inside outlined actions. */
+.button.secondary > .lf-icon {
+  background: var(--ink);
+  color: var(--bg);
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+}

@@ -21,7 +21,7 @@ const services = [
   },
 ];
 const faqs = [
-  ["What does Le Fond Studio do?", "We design websites and improve digital experiences, making it easier for customers to find information, explore your services and get in touch."],
+  ["What does Le Fond Studio do?", "We design websites and improve digital experiences. Customers can find what they need and get in touch."],
   ["Do I need a new website?", "Not always. We review your current site first. Some problems need small changes; others need a redesign."],
   ["Can you help us get more enquiries?", "We make it easier for suitable customers to enquire. Traffic, demand and your offer also matter; design alone cannot guarantee enquiries or sales."],
   ["How long does a project take?", "A focused landing page can take around 10 business days. Larger projects depend on scope and content readiness. We agree the timeline upfront."],
@@ -31,7 +31,7 @@ const process = [
   ["Discover", "Understand your business and customers."],
   ["Diagnose", "Find the friction in your current journey."],
   ["Design & build", "Design and improve your digital experience."],
-  ["Optimise", "Review what works and keep improving."],
+  ["Improve", "Review what works and keep improving."],
 ];
 
 function List({ items }) {
@@ -54,7 +54,6 @@ export function StudioHome() {
           <div className="hero-intro">
             <p>We build websites and improve digital experiences that help customers get in touch.</p>
             <div className="hero-actions">
-              <ContactButton channel="quote" />
               <a className="sf-small-link" href="#how-it-works">Explore Our Approach <Icon name="arrowUpRight" /></a>
             </div>
           </div>
@@ -87,9 +86,9 @@ export function StudioHome() {
       <Section id="quote" title="A quote built around your business.">
         <div className="quote-layout">
           <div className="quote-context">
-            <p>Share your project, budget and timeline. We’ll recommend a scope and prepare a tailored quote.</p>
+            <p>Pricing depends on your pages, design and features. Share your needs for a clear quote.</p>
             <details className="quote-scope">
-              <summary>What affects the cost?</summary>
+              <summary>What affects pricing?</summary>
               <List items={["Pages and content", "Custom design and features", "Content and accessibility needs", "Launch timeline"]} />
               <p>Your proposal confirms the scope, timeline and cost, including any separate hosting or software fees.</p>
             </details>

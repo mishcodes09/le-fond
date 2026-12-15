@@ -68,7 +68,7 @@ export function EnquiryForm() {
             <label>Where is your business based?<input name="location" value={values.location} onChange={update} required maxLength={150} placeholder="City and country" autoComplete="address-level2" /></label>
             <label>Current website <span>(optional)</span><input type="url" name="website" value={values.website} onChange={update} maxLength={300} placeholder="https://yourbusiness.com" autoComplete="url" /></label>
           </>}
-          <div className="quote-form-actions">{step > 0 && <button type="button" className="button secondary" onClick={() => move(step - 1)}>Back</button>}<button className="button quote-next" type="submit">{step === 2 ? "Review Quote Request" : "Continue"}</button></div>
+          <div className="quote-form-actions">{step > 0 && <button type="button" className="button secondary" onClick={() => move(step - 1)}>{step === 1 ? "Edit Project" : "Edit Budget & Timing"}</button>}<button className="button quote-next" type="submit">{["Set Budget & Timing", "Add Contact Details", "Review Quote Request"][step]}</button></div>
           <p className="quote-note">After review, you’ll send your request through WhatsApp.</p>
         </form>
       )}
