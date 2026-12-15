@@ -4,12 +4,11 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ContactButton } from "@/components/ui/ContactButton";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 const links = [
   ["Solutions", "/#services"],
   ["Why Le Fond", "/#problem"],
-  ["The Customer Journey", "/#system"],
-  ["Pricing", "/#investment"],
+  ["Our Approach", "/#how-it-works"],
+  ["Get a Quote", "/#quote"],
   ["About", "/about"],
 ];
 export function Navbar() {
@@ -31,17 +30,12 @@ export function Navbar() {
   return (
     <header className="site-header">
       <div className="wrap nav-row">
+        <div className="nav-island">
         <Link href="/" aria-label="Le Fond home" className="brand-lockup">
-          <Image
-            className="brand-logo"
-            src="/images/logo.png"
-            width={190}
-            height={190}
-            alt="Le Fond"
-            priority
-          />
-          <span>LE FOND</span>
+
+          <Image src="/images/logo.png" alt="Le Fond Studio" className="brand-logo" width={190} height={190} priority />
         </Link>
+        </div>
         <nav className="nav-links" aria-label="Main navigation">
           {links.map(([name, href]) => (
             <Link
@@ -54,7 +48,7 @@ export function Navbar() {
           ))}
         </nav>
         <div className="nav-tools">
-          <ThemeToggle />
+
           <div className="nav-cta">
             <ContactButton label="Book a Discovery Call" />
           </div>
@@ -85,6 +79,7 @@ export function Navbar() {
             Contact
           </Link>
           <div className="actions">
+            <ContactButton label="Book a Discovery Call" />
             <ContactButton channel="audit" secondary />
           </div>
         </nav>

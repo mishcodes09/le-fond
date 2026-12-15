@@ -1,11 +1,12 @@
-import { DM_Sans, DM_Mono } from "next/font/google";
+import { Inter, DM_Mono } from "next/font/google";
 import "./globals.css";
 import "./studio.css";
 import "./system-cards.css";
+import "./studio-refresh.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { QuickContact } from "@/components/layout/QuickContact";
 import { Footer } from "@/components/layout/Footer";
-const sans = DM_Sans({
+const sans = Inter({
   subsets: ["latin"],
   variable: "--font-dm-sans",
   display: "swap",
@@ -35,7 +36,6 @@ export const metadata = {
     description: "Customer-first experiences. Conversion-focused design. Connected business systems.",
   },
   robots: { index: false, follow: false },
-  icons: { icon: "/images/logo.png" },
 };
 const initTheme =
   "try{var t=localStorage.getItem('lefond-studio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'light'}catch(e){}";
@@ -63,7 +63,6 @@ export default function RootLayout({ children }) {
               "@type": "Organization",
               name: "Le Fond",
               url: "https://www.lefondstudio.co.za",
-              logo: "https://www.lefondstudio.co.za/images/logo.png",
               areaServed: "South Africa",
             }),
           }}

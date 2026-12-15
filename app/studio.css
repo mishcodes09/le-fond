@@ -1764,3 +1764,8 @@ body:has(.quick-dock) .footer {
 .demo-enquiry-fields { display: grid; gap: 12px; margin: 20px 0; }
 .demo-enquiry-fields label { display: grid; gap: 6px; font-size: 13px; }
 .demo-enquiry-fields input { width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; }
+
+/* Text-only hero after removing the showcase. */
+.sf-hero.sf-hero-text-only { display: block; padding-bottom: 48px; }
+.sf-hero-text-only .sf-hero-copy { max-width: 960px; }
+.sf-hero-text-only .sf-hero-copy > p { max-width: 680px; }

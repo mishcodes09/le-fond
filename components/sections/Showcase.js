@@ -9,7 +9,7 @@ const examples = [
 ];
 function MiniSite({ example }) {
   const [type, , title, cta] = example;
-  return <div className={`mini-site mini-${type}`}><div className="mini-nav"><b>LE FOND</b><span>Design concept</span></div><div className="mini-page"><h3>{title}</h3><div className="mini-art" aria-hidden="true">{Array.from({length:6}, (_, i) => <i key={i} />)}</div><span className="mini-cta">{cta} <Icon name="arrowUpRight" /></span><div className="mini-columns"><span>Clear information</span><span>Meaningful calls to action</span><span>Seamless enquiry experiences</span></div></div></div>;
+  return <div className={`mini-site mini-${type}`}><div className="mini-nav"><b>LE FOND</b><span>Design concept</span></div><div className="mini-page"><h3>{title}</h3><span className="mini-cta">{cta} <Icon name="arrowUpRight" /></span><div className="mini-columns"><span>Clear information</span><span>Meaningful calls to action</span><span>Seamless enquiry experiences</span></div></div></div>;
 }
 export function Showcase() {
   const [active, setActive] = useState(0);

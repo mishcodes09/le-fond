@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
@@ -13,7 +12,12 @@ export function QuickContact() {
   const trigger = useRef(null);
   const path = usePathname();
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > 240);
+    const update = () => {
+      const quote = document.getElementById("quote");
+      const bounds = quote?.getBoundingClientRect();
+      const viewingQuote = bounds && bounds.top < window.innerHeight && bounds.bottom > 0;
+      setVisible(window.scrollY > 240 && !viewingQuote);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
@@ -41,12 +45,12 @@ export function QuickContact() {
         inert={!visible ? "" : undefined}
         aria-hidden={!visible}
       >
-        <Link href="/#investment">
+        <Link href="/#quote">
           <Icon name="grid" />
-          <span>Packages</span>
+          <span>Get a Quote</span>
         </Link>
         <Link href="/" aria-label="Le Fond home" className="quick-brand">
-          <Image src="/images/logo.png" alt="Le Fond" width={54} height={54} />
+          <span>LE FOND</span>
         </Link>
         <button
           type="button"
@@ -100,7 +104,7 @@ export function QuickContact() {
               <Icon name="message" />
               <span>
                 <strong>Chat on WhatsApp</strong>
-                <small>067 342 5533</small>
+                <small>067 258 1883</small>
               </span>
               <Icon name="arrowUpRight" />
             </a>

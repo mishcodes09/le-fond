@@ -1,12 +1,12 @@
 import { AboutPage } from "@/components/sections/GrowthPages";
 export const metadata = {
-  title: "About Le Fond | Lead Generation & Sales Funnels",
+  title: "About Le Fond Studio | Digital Experiences",
   description:
-    "Our approach to connected lead generation, funnels and customer follow-up systems for South African service businesses.",
+    "Our considered approach to website design, conversion optimisation and connected customer experiences.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Le Fond",
-    description: "Focused lead generation and customer follow-up systems.",
+    description: "Thoughtful digital experiences designed around your customers.",
     url: "/about",
   },
 };
