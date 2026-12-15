@@ -36,7 +36,7 @@ h1, h2, h3, h4 { font-weight: 500; }
 .mobile-menu > a { padding: 16px 0; font-size: 19px; }
 .button { background: var(--surface); color: var(--ink); border: 0; border-radius: 9px; font-size: 15px; min-height: 54px; padding: 14px 18px; gap: 20px; font-weight: 500; transition: background .2s, transform .2s; }
 .button > svg { width: 28px; height: 28px; padding: 7px; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
-.button:hover { background: #ffc6c7; transform: translateY(-2px); }
+.button:hover { background: #dfe5a6; transform: translateY(-2px); }
 .button.secondary { border: 1px solid #10283b42; background: transparent; color: var(--ink); }
 .button.secondary:hover { background: #e6f1fa4d; }
 .sf-container { width: calc(100% - 120px); max-width: 1220px; }
@@ -291,7 +291,7 @@ h1, h2, h3, h4 { font-weight: 500; }
 @media (max-width: 700px) { .sf-benefits { grid-template-columns: 1fr; } }
 
 /* Tailored project quotes replace packages and the industry demonstration. */
-#quote { background: #ffc6c7; border-radius: 48px; }
+#quote { background: #dfe5a6; border-radius: 48px; }
 .quote-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: start; margin-top: 48px; }
 .quote-context > p { font-size: 19px; line-height: 1.55; color: var(--muted); margin: 0 0 28px; }
 .quote-context h2 { font-size: 48px; letter-spacing: -.055em; line-height: 1.05; margin-bottom: 28px; }
@@ -312,7 +312,7 @@ h1, h2, h3, h4 { font-weight: 500; }
 .quote-field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .quote-form-actions { display: flex; align-items: stretch; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
 .quote-next, .quote-send { background: var(--accent); color: var(--ink); }
-.quote-next:hover, .quote-send:hover { background: #ffc6c7; }
+.quote-next:hover, .quote-send:hover { background: #dfe5a6; }
 .quote-form-actions .button { white-space: normal; line-height: 1.4; text-align: center; }
 .quote-note { font-size: 14px; color: var(--muted); line-height: 1.5; }
 .quote-review > p { font-size: 16px; line-height: 1.5; }
@@ -549,8 +549,8 @@ h1, h2, h3, h4 { font-weight: 500; }
 .sf-home .sf-industry-pills > a:nth-child(3n+1) { background: var(--ink); color: var(--bg); }
 .sf-home .sf-industry-pills > a:nth-child(3n+2) { background: var(--brand-blue); color: var(--bg); }
 .sf-home .sf-industry-pills > a:nth-child(3n) { background: var(--accent); color: var(--ink); }
-#quote .quote-context .button.secondary { color: var(--bg); border-color: var(--bg); }
-#quote .quote-context .button.secondary > .lf-icon { background: var(--bg); color: var(--ink); }
+#quote .quote-context .button.secondary { color: var(--ink); border-color: var(--ink); }
+#quote .quote-context .button.secondary > .lf-icon { background: var(--ink); color: var(--bg); }
 /* Match Improve to Attract, retaining its light text and button. */
 .sf-home .service-stack article:nth-child(3) { background: var(--brand-blue); }
 /* Match the Improve quote button to Attract's amber action. */
