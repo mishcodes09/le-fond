@@ -75,7 +75,7 @@ export function QuickContact() {
       >
         <div className="quick-panel-inner">
           <header>
-            <p className="kicker">LET’S TALK ABOUT YOUR NEXT STEP</p>
+
             <button
               type="button"
               aria-label="Close contact options"
@@ -91,7 +91,7 @@ export function QuickContact() {
             <a className="quick-book" href={contact.bookingUrl}>
               <Icon name="calendar" />
               <span>
-                <strong>Book a discovery call</strong>
+                <strong>Book a Discovery Call</strong>
                 <small>15 minutes to discuss your business</small>
               </span>
               <Icon name="arrowUpRight" />
@@ -114,7 +114,7 @@ export function QuickContact() {
             </a>
           </div>
           <p className="quick-panel-note">
-            Lead generation. Clearer funnels. A practical place to start.
+            Better experiences. More meaningful enquiries.
           </p>
         </div>
       </dialog>

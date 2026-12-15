@@ -33,10 +33,10 @@ export function EnquiryForm() {
       <label>
         What would you like to discuss?
         <select name="interest">
-          <option>My lead system</option>
-          <option>A system audit</option>
-          <option>Lead generation</option>
-          <option>A sales funnel</option>
+          <option>My customer journey</option>
+          <option>A website audit</option>
+          <option>Website design and development</option>
+          <option>Conversion optimisation</option>
         </select>
       </label>
       <label>

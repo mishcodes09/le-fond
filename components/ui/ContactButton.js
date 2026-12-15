@@ -7,10 +7,10 @@ export function ContactButton({
   plain = false,
 }) {
   const names = {
-    booking: "Build My Lead System",
+    booking: "Book a Discovery Call",
     whatsapp: "WhatsApp",
     email: "Email",
-    audit: "Request a System Audit",
+    audit: "Request a Website Audit",
   };
   const destinations = {
     booking: contact.bookingUrl,

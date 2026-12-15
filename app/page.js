@@ -1,8 +1,8 @@
 import { StudioHome } from "@/components/sections/StudioHome";
 export const metadata = {
-  title: "Le Fond | Lead Generation & Sales Funnels, South Africa",
+  title: "Le Fond Studio | Digital Experience & Conversion, South Africa",
   description:
-    "Le Fond builds lead generation campaigns and sales funnels for South African service businesses. Turn interest into qualified enquiries, bookings and quotes.",
+    "We design digital experiences that help businesses attract the right customers, convert website visitors into qualified enquiries and improve the journey from discovery to purchase.",
   alternates: { canonical: "/" },
 };
 export default function Home() {

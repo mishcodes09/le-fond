@@ -4,7 +4,11 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 const industries = {
   Solar: {
-    message: "Hi, I’d like a quote for solar installation.",
+    headline: "Your next solar project starts here.",
+    description: "Help potential customers understand their energy needs, explore available solutions and request a quotation.",
+    cta: "Request a Solar Consultation",
+    fields: ["Property type", "Location", "Energy requirements", "Budget range", "Contact details"],
+    message: "I’d like to explore solar solutions for my home.",
     service: "Solar installation",
     detail: "Property type and installation needs",
     route: "Site visit → qualified quote",
@@ -13,6 +17,10 @@ const industries = {
     owner: "Installation team",
   },
   Dental: {
+    headline: "Finding the right care starts here.",
+    description: "Help patients explore treatments, understand their options and request an appointment.",
+    cta: "Request an Appointment",
+    fields: ["Treatment of interest", "Preferred appointment time", "Contact details"],
     message: "Hi, I’d like to book a dental appointment.",
     service: "Dental appointment",
     detail: "Appointment type and preferred time",
@@ -22,6 +30,10 @@ const industries = {
     owner: "Reception team",
   },
   Plumbing: {
+    headline: "Get the right help for your project.",
+    description: "Make it easier for customers to describe their plumbing needs, provide relevant details and request a service quotation.",
+    cta: "Request a Service Quote",
+    fields: ["Plumbing needs", "Location", "Project details", "Contact details"],
     message: "Hi, I’d like a quote for a bathroom repair.",
     service: "Plumbing enquiry",
     detail: "Job type, location and availability",
@@ -31,6 +43,10 @@ const industries = {
     owner: "Service team",
   },
   B2B: {
+    headline: "Start with the right conversation.",
+    description: "Help prospective clients understand your expertise, identify relevant services and submit enquiries with meaningful project information.",
+    cta: "Discuss Your Project",
+    fields: ["Services required", "Project information", "Budget range", "Contact details"],
     message: "Hi, we’d like to discuss your services.",
     service: "Business consultation",
     detail: "Business requirements and decision-maker",
@@ -41,20 +57,15 @@ const industries = {
     owner: "Account team",
   },
 };
-const stages = [
-  "Capture",
-  "Qualify",
-  "Book / Quote",
-  "Follow Up",
-  "Handoff",
-  "Measure",
-];
+const stages = ["Discover", "Explore", "Consider", "Enquire", "Qualify", "Convert"];
 // Run demonstrations only while visible; manual interaction pauses the tour.
 function useDemoClock(onTick, delay = 4500) {
   const ref = useRef(null);
   const tick = useRef(onTick);
   tick.current = onTick;
-  const reduced = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => setReduced(!!prefersReduced), [prefersReduced]);
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -142,63 +153,19 @@ export function Workflow() {
     setActive(step);
   }
   const scenes = [
-    {
-      title: "Interest lands here.",
-      speaker: "New enquiry",
-      message: data.message,
-      status: "Enquiry captured",
-      detail: data.service,
-    },
-    {
-      title: "Ask what matters.",
-      speaker: "Your funnel",
-      message: data.question,
-      status: qualified ? "Details captured" : "Gather the right details",
-      detail: qualified ? data.response : data.detail,
-    },
-    {
-      title: "Give them a next step.",
-      speaker: "Arrange a time",
-      message: "Which time suits you?",
-      status: slot ? "Preference saved" : "Choose an example time",
-      detail: slot || data.route,
-    },
-    {
-      title: "Keep the conversation going.",
-      speaker: "Follow-up",
-      message: "Your request is with the team. We’ll confirm your next step.",
-      status: "Follow-up ready",
-      detail: "Confirmation · Reminder · Quote follow-up",
-    },
-    {
-      title: "Your team takes it from here.",
-      speaker: data.owner,
-      message:
-        "Enquiry details and conversation attached. Ready for your review.",
-      status: "Human handoff",
-      detail: "Your team confirms availability and pricing",
-    },
-    {
-      title: "Know where every lead stands.",
-      speaker: "Funnel progress",
-      message: "One enquiry. A clear owner. A next action.",
-      status: "Ready to review",
-      detail: "Source · Stage · Next action",
-    },
+    { title: data.headline, speaker: sector, message: data.description, status: "Discovery", detail: data.service },
+    { title: "Explore your options.", speaker: sector, message: data.description, status: "Relevant information", detail: data.service },
+    { title: "Find the right fit.", speaker: "Your options", message: "Understand the service and the details needed to take the next step.", status: "Consideration", detail: data.detail },
+    { title: "Start your enquiry.", speaker: "Example enquiry", message: data.message, status: "Enquiry details", detail: data.fields.join(" · ") },
+    { title: "Ask what matters.", speaker: "Qualification", message: data.question, status: qualified ? "Details captured" : "Gather the right details", detail: qualified ? data.response : data.detail },
+    { title: "Take the next step.", speaker: data.owner, message: "Your team reviews the enquiry and confirms the next step towards a quotation, appointment or purchase.", status: slot ? "Preference saved" : "Human review", detail: slot || data.route },
   ];
   const scene = scenes[active];
-  const actions = [
-    "Capture this enquiry",
-    "Continue to booking",
-    "See the follow-up",
-    "Hand over to the team",
-    "View funnel progress",
-    "Try again",
-  ];
+  const actions = ["Explore solutions", "Consider your options", data.cta, "Continue to qualification", "Continue to the next step", "Try again"];
   return (
     <div className="workflow-box funnel-demo" ref={demo.ref}>
       <div className="workflow-toolbar">
-        <span className="kicker">Interactive example</span>
+
         <div role="group" aria-label="Example industry" className="segmented">
           {Object.keys(industries).map((name) => (
             <button
@@ -247,21 +214,24 @@ export function Workflow() {
             transition={{ duration: demo.reduced ? 0 : 0.2 }}
           >
             <div className="funnel-context">
-              <span className="kicker">
-                {sector} / 0{active + 1}
-              </span>
+
               <h3>{scene.title}</h3>
               <span className="funnel-status">
                 <Icon name="check" /> {scene.status}
               </span>
             </div>
             <div className="funnel-conversation">
-              <span className="kicker">{scene.speaker}</span>
+              <span className="demo-caption">{scene.speaker}</span>
               <p className="funnel-message">“{scene.message}”</p>
               <div className="funnel-detail">
                 <IconText>{scene.detail}</IconText>
               </div>
-              {active === 1 && !qualified && (
+              {active === 3 && (
+                <div className="demo-enquiry-fields">
+                  {data.fields.map(field => <label key={`${sector}-${field}`}>{field}<input type="text" placeholder={field} autoComplete="off" /></label>)}
+                </div>
+              )}
+              {active === 4 && !qualified && (
                 <button
                   className="funnel-response"
                   onClick={() => {
@@ -272,7 +242,7 @@ export function Workflow() {
                   {data.response} <Icon name="arrowUpRight" />
                 </button>
               )}
-              {active === 2 && (
+              {active === 5 && (
                 <div
                   className="slot-list"
                   role="group"

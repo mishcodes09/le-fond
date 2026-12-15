@@ -18,21 +18,21 @@ const mono = DM_Mono({
 });
 export const metadata = {
   metadataBase: new URL("https://www.lefondstudio.co.za"),
-  title: "Le Fond | Lead Generation & Sales Funnels, South Africa",
+  title: "Le Fond Studio | Digital Experience & Conversion, South Africa",
   description:
-    "Lead generation and sales funnels for South African service businesses. Capture qualified enquiries and move them towards bookings and quotes.",
+    "Digital experience design, website development, conversion optimisation and customer journey systems for South African and international businesses.",
   openGraph: {
     siteName: "Le Fond",
     locale: "en_ZA",
     type: "website",
-    title: "Le Fond — The space between interest and action.",
+    title: "Le Fond Studio — Turn website visitors into qualified enquiries.",
     description:
-      "Lead generation, funnels and customer follow-up systems for South African service businesses.",
+      "Digital experiences that help businesses attract the right customers and improve the journey from discovery to purchase.",
   },
   twitter: {
     card: "summary",
-    title: "Le Fond — Turn enquiries into bookings.",
-    description: "Capture. Qualify. Book. Follow up.",
+    title: "Le Fond Studio — Turn website visitors into qualified enquiries.",
+    description: "Customer-first experiences. Conversion-focused design. Connected business systems.",
   },
   robots: { index: false, follow: false },
   icons: { icon: "/images/logo.png" },

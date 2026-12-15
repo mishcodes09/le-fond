@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 const links = [
   ["Solutions", "/#services"],
   ["Why Le Fond", "/#problem"],
-  ["Try the funnel", "/#system"],
+  ["The Customer Journey", "/#system"],
   ["Pricing", "/#investment"],
   ["About", "/about"],
 ];
@@ -56,7 +56,7 @@ export function Navbar() {
         <div className="nav-tools">
           <ThemeToggle />
           <div className="nav-cta">
-            <ContactButton label="Book a call" />
+            <ContactButton label="Book a Discovery Call" />
           </div>
           <button
             ref={trigger}
