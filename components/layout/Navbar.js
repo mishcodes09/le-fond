@@ -80,7 +80,7 @@ export function Navbar() {
           </Link>
           <div className="actions">
             <ContactButton label="Book a Discovery Call" />
-            <ContactButton channel="audit" secondary />
+            <ContactButton channel="quote" />
           </div>
         </nav>
       )}

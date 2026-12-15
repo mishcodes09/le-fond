@@ -103,8 +103,8 @@ export function QuickContact() {
             <a href={contact.whatsappUrl}>
               <Icon name="message" />
               <span>
-                <strong>Chat on WhatsApp</strong>
-                <small>067 258 1883</small>
+                <strong>WhatsApp</strong>
+                <small>Send us a message</small>
               </span>
               <Icon name="arrowUpRight" />
             </a>

@@ -3,6 +3,7 @@ const paths = {
   message: "M4 4h16v12H9l-5 4ZM8 8h8M8 12h5",
   close: "m6 6 12 12M6 18 18 6",
   mail: "M3 5h18v14H3ZM3 5l9 7 9-7",
+  phone: "M6 3H3v3c0 8.3 6.7 15 15 15h3v-3l-5-2-2 2a15 15 0 0 1-8-8l2-2Z",
   calendar: "M4 5h16v16H4ZM8 3v4M16 3v4M4 10h16",
 
   arrowUpRight: "M7 17 17 7M7 7h10v10",

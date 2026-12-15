@@ -10,12 +10,14 @@ export function ContactButton({
     booking: "Book a Discovery Call",
     whatsapp: "WhatsApp",
     email: "Email",
+    quote: "Get a Quote",
     audit: "Request a Website Audit",
   };
   const destinations = {
     booking: contact.bookingUrl,
     whatsapp: contact.whatsappUrl,
     email: `mailto:${contact.email}`,
+    quote: "/#quote",
     audit: contact.auditUrl,
   };
   return (

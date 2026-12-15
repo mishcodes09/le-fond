@@ -3,24 +3,16 @@ import Link from "next/link";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 function Top() { return null; }
-function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s build a better customer journey.</h2><p>Tell us what your business needs and we’ll recommend a considered way forward.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
+function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s build a better customer journey.</h2><p>Tell us what your business needs.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
 export function AboutPage() {
   return (
     <>
-      <section className="inner-hero">
+      <section className="inner-hero about-hero">
         <div className="wrap">
           <p className="kicker">About Le Fond</p>
-          <h1>
-            Small by design.
-            <br />
-            <span className="muted">
-              Serious about
-              <br />
-              what we build.
-            </span>
-          </h1>
+          <h1>Small by design. <span className="muted">Serious about what we build.</span></h1>
           <p className="lede">
-            Le Fond designs digital experiences that help businesses attract the right customers, turn website visits into meaningful enquiries and improve the journey from discovery to purchase.
+            Website design and digital experience improvements built around your customers.
           </p>
           <div className="actions">
             <ContactButton />
@@ -43,22 +35,22 @@ export function AboutPage() {
               [
                 "01",
                 "Start with the gap",
-                "Map the customer journey before choosing the technology. A website, CRM and automation should serve one clear process.",
+                "Understand your customers before choosing the tools.",
               ],
               [
                 "02",
-                "Keep people in control",
-                "Use automation for repeatable steps and AI for bounded assistance. Route judgement and sensitive questions to the right person.",
+                "Design around people",
+                "Make each interaction clear, useful and easy.",
               ],
               [
                 "03",
                 "Define the work",
-                "Agree the audience, scope, responsibilities and project goals before building.",
+                "Agree the scope, responsibilities and goals before building.",
               ],
               [
                 "04",
                 "Make the next step visible",
-                "Build around clear ownership, useful reporting and ongoing improvements. Measure the work without inventing guarantees.",
+                "Make every handoff clear. Review what works and improve.",
               ],
             ].map(([n, t, d]) => (
               <article key={n}>
@@ -75,7 +67,7 @@ export function AboutPage() {
   );
 }
 export function ContactPage() {
-  return <><section className="inner-hero"><div className="wrap"><h1>Let’s talk about your project.</h1><p className="lede">Tell us about your business, your goals and the digital experience you want to improve. We’ll recommend an approach and prepare a tailored quote.</p></div></section><section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>A considered starting point.</h2><p>Share your project needs, budget and timeline so we can understand the fit and the scope.</p><div className="actions"><ContactButton label="Book a Discovery Call" /><ContactButton channel="whatsapp" label="WhatsApp · 067 258 1883" secondary /></div><p>South Africa · Working internationally</p></div><EnquiryForm /></div></section></>;
+  return <><section className="inner-hero contact-hero"><div className="wrap"><h1>Let’s talk about your project.</h1><p className="lede">Tell us what you need. We’ll recommend a scope and prepare a tailored quote.</p></div></section><section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>A considered starting point.</h2><p>Share your project, budget and timeline.</p><div className="actions"><ContactButton label="Book a Discovery Call" /><ContactButton channel="whatsapp" secondary /></div><p>South Africa · Working internationally</p></div><EnquiryForm /></div></section></>;
 }
 export function LegalPage({ type }) {
   const privacy = type === "privacy";

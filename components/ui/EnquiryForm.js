@@ -45,18 +45,17 @@ export function EnquiryForm() {
       {review ? (
         <div className="quote-review">
           <h3 tabIndex={-1} ref={heading}>Review your quote request.</h3>
-          <p>Check your details, then send your request to our team on WhatsApp.</p>
+          <p>Review your details, then send your request on WhatsApp.</p>
           <dl>{Object.entries(values).filter(([, value]) => value.trim()).map(([key, value]) => <div key={key}><dt>{labels[key]}</dt><dd>{value}</dd></div>)}</dl>
           <div className="quote-form-actions"><button className="button secondary" type="button" onClick={() => { setReview(false); move(0); }}>Edit request</button><a className="button quote-send" href={draftUrl} target="_blank" rel="noopener noreferrer">Send Quote Request via WhatsApp</a></div>
-          <p className="quote-note">WhatsApp opens a draft for you to review and send. We’ll review your project before preparing a tailored quote. No booking or payment is made here.</p>
+          <p className="quote-note">Your request reaches us only after you press Send in WhatsApp.</p>
         </div>
       ) : (
         <form className="quote-form" onSubmit={submit}>
           <h3 tabIndex={-1} ref={heading}>{steps[step]}</h3>
           {step === 0 && <>
-            <label>What do you need help with?<select name="service" value={values.service} onChange={update} required><option value="" disabled>Select a project type</option><option>New website</option><option>Website redesign</option><option>Landing page</option><option>Conversion optimisation</option><option>Customer journey & business systems</option><option>Website audit</option><option>I’d like guidance</option></select></label>
+            <label>What do you need help with?<select name="service" value={values.service} onChange={update} required><option value="" disabled>Select a project type</option><option>New website</option><option>Website redesign</option><option>Landing page</option><option>Conversion optimisation</option><option>Digital experience improvement</option><option>Website audit</option><option>I’d like guidance</option></select></label>
             <label>What would you like to achieve?<textarea name="goal" value={values.goal} onChange={update} required minLength={20} maxLength={2000} rows={5} placeholder="Tell us about your business, the challenge and what a successful project would look like." /></label>
-            <p className="quote-note">A few specific details help us recommend the right scope.</p>
           </>}
           {step === 1 && <>
             <label>What budget have you set aside?<select name="budget" value={values.budget} onChange={update} required><option value="" disabled>Select a budget range</option><option>Under R10,000</option><option>R10,000–R25,000</option><option>R25,000–R50,000</option><option>R50,000–R100,000</option><option>R100,000+</option><option>I need guidance on budget</option></select></label>
@@ -70,7 +69,7 @@ export function EnquiryForm() {
             <label>Current website <span>(optional)</span><input type="url" name="website" value={values.website} onChange={update} maxLength={300} placeholder="https://yourbusiness.com" autoComplete="url" /></label>
           </>}
           <div className="quote-form-actions">{step > 0 && <button type="button" className="button secondary" onClick={() => move(step - 1)}>Back</button>}<button className="button quote-next" type="submit">{step === 2 ? "Review Quote Request" : "Continue"}</button></div>
-          <p className="quote-note">Your details stay in this form until you choose to open WhatsApp. This website does not store your request.</p>
+          <p className="quote-note">After review, you’ll send your request through WhatsApp.</p>
         </form>
       )}
     </div>

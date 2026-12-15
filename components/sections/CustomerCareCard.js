@@ -1,4 +1,14 @@
-import { Icon } from "@/components/ui/Icon";
 export function CustomerCareCard() {
-  return <article className="care-system" aria-labelledby="care-title"><div className="care-intro"><div><h2 id="care-title">Technology should make business easier, not less human.</h2><p>Automation can reduce repetitive tasks, organise information and help businesses respond more consistently.</p><p>But a good customer experience still needs human judgement.</p></div></div><div className="care-request"><div><span>Customer interaction</span><p>“Hi, I’d like to know more about your services.”</p></div></div><div className="care-paths"><section className="care-path"><h3>The digital experience</h3><p>Help the customer find relevant information, answer routine questions and provide the details needed to move forward.</p></section><section className="care-path"><h3>Human handoff</h3><p>When a customer needs personal assistance, a quotation, expert advice or a decision, your team takes over with the relevant context.</p></section></div><div className="care-merge" aria-hidden="true"><Icon name="arrowDown" /></div><div className="care-confirm"><div><h3>Better systems. More thoughtful interactions.</h3><p>We design technology around the way your business operates, keeping important conversations and decisions in human hands.</p></div></div></article>;
+  return (
+    <article className="care-system" aria-labelledby="care-title">
+      <div className="care-intro"><div>
+        <h2 id="care-title">Better systems. Human judgement.</h2>
+        <p>Automate routine tasks. Keep important conversations with your team.</p>
+      </div></div>
+      <div className="care-paths">
+        <section className="care-path"><h3>Routine tasks</h3><p>Answer common questions and collect useful details.</p></section>
+        <section className="care-path"><h3>Human decisions</h3><p>Your team handles advice, quotes and decisions.</p></section>
+      </div>
+    </article>
+  );
 }
