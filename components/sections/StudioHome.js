@@ -7,29 +7,29 @@ const services = [
   {
     name: "Attract", title: "Get discovered by the right people.",
     description: "Make your business easy to find and understand.",
-    items: ["Strategic website structure", "Landing pages", "Search-friendly foundations", "Clear service positioning"],
+    items: ["Clear website structure", "Landing pages", "Search-friendly setup", "Clear service pages"],
   },
   {
     name: "Convert", title: "Turn interest into action.",
     description: "Give visitors the confidence and direction to get in touch.",
-    items: ["Conversion-focused design", "User experience optimisation", "Clear calls to action", "Trust-building content"],
+    items: ["Design that guides action", "Easier website use", "Clear next steps", "Content that builds trust"],
   },
   {
     name: "Improve", title: "Make every interaction easier.",
     description: "Improve how people navigate, find information and use your website.",
-    items: ["Digital experience audits", "Mobile usability", "Accessibility improvements", "Clearer navigation and user journeys"],
+    items: ["Website experience reviews", "Easy mobile browsing", "Accessible website design", "Clear menus and paths"],
   },
 ];
 const faqs = [
   ["What does Le Fond Studio do?", "We design websites and improve digital experiences. Customers can find what they need and get in touch."],
   ["Do I need a new website?", "Not always. We review your current site first. Some problems need small changes; others need a redesign."],
-  ["Can you help us get more enquiries?", "We make it easier for suitable customers to enquire. Traffic, demand and your offer also matter; design alone cannot guarantee enquiries or sales."],
-  ["How long does a project take?", "A focused landing page can take around 10 business days. Larger projects depend on scope and content readiness. We agree the timeline upfront."],
+  ["Can you help us get more enquiries?", "We make it easier to contact you. More visits and sales also depend on demand and your offer."],
+  ["How long does a project take?", "A focused landing page can take around 10 business days. Larger projects depend on the work and content needed. We agree the timeline upfront."],
   ["How do we get started?", "Request a quote or book a discovery call. We’ll review your needs and recommend a scope."],
 ];
 const process = [
   ["Discover", "Understand your business and customers."],
-  ["Diagnose", "Find the friction in your current journey."],
+  ["Review", "Find what gets in the way."],
   ["Design & build", "Design and improve your digital experience."],
   ["Improve", "Review what works and keep improving."],
 ];
@@ -87,11 +87,11 @@ export function StudioHome() {
         <div className="quote-layout">
           <div className="quote-context">
             <p>Pricing depends on your pages, design and features. Share your needs for a clear quote.</p>
-            <details className="quote-scope">
-              <summary>What affects pricing?</summary>
-              <List items={["Pages and content", "Custom design and features", "Content and accessibility needs", "Launch timeline"]} />
-              <p>Your proposal confirms the scope, timeline and cost, including any separate hosting or software fees.</p>
-            </details>
+            <div className="quote-pricing-guide">
+              <h3>What affects the price?</h3>
+              <List items={["Pages and content", "Design and features", "Access needs", "Your timeline"]} />
+              <p>Your quote lists the work, timeline and full cost. Any hosting or software fees are shown separately.</p>
+            </div>
           </div>
           <EnquiryForm />
         </div>
