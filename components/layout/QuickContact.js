@@ -13,7 +13,7 @@ export function QuickContact() {
   const path = usePathname();
   useEffect(() => {
     const update = () => {
-      const quote = document.getElementById("quote");
+      const quote = document.getElementById("quote") || document.getElementById("audit");
       const bounds = quote?.getBoundingClientRect();
       const viewingQuote = bounds && bounds.top < window.innerHeight && bounds.bottom > 0;
       setVisible(window.scrollY > 240 && !viewingQuote);
@@ -88,7 +88,7 @@ export function QuickContact() {
             >
               <Icon name="close" />
             </button>
-            <h2 id="quick-contact-title">Make your next enquiry count.</h2>
+            <h2 id="quick-contact-title">Let’s talk about your website.</h2>
             <p>Choose how you’d like to talk to Le Fond.</p>
           </header>
           <div className="quick-options">
@@ -118,7 +118,7 @@ export function QuickContact() {
             </a>
           </div>
           <p className="quick-panel-note">
-            Better experiences. More meaningful enquiries.
+            A clearer website. An easier way to get in touch.
           </p>
         </div>
       </dialog>

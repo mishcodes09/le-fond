@@ -5,33 +5,33 @@ import { ServiceStack } from "./ServiceStack";
 
 const services = [
   {
-    name: "Attract", title: "Get discovered by the right people.",
+    name: "Attract", title: "Help customers find you.",
     description: "Make your business easy to find and understand.",
     items: ["Clear website structure", "Landing pages", "Search-friendly setup", "Clear service pages"],
   },
   {
-    name: "Convert", title: "Turn interest into action.",
-    description: "Give visitors the confidence and direction to get in touch.",
-    items: ["Design that guides action", "Easier website use", "Clear next steps", "Content that builds trust"],
+    name: "Convert", title: "Help visitors get in touch.",
+    description: "Show people what you offer and how to contact you.",
+    items: ["Clear page layouts", "Simple enquiry forms", "Clear next steps", "Helpful service information"],
   },
   {
-    name: "Improve", title: "Make every interaction easier.",
-    description: "Improve how people navigate, find information and use your website.",
-    items: ["Website experience reviews", "Easy mobile browsing", "Accessible website design", "Clear menus and paths"],
+    name: "Improve", title: "Make your website easier to use.",
+    description: "Fix confusing menus, unclear pages and awkward mobile layouts.",
+    items: ["Website reviews", "Easy mobile browsing", "Accessible website design", "Clear menus"],
   },
 ];
 const faqs = [
-  ["What does Le Fond Studio do?", "We design websites and improve digital experiences. Customers can find what they need and get in touch."],
+  ["What does Le Fond Studio do?", "We build new websites and improve existing ones. We make pages easier to use and help customers get in touch."],
   ["Do I need a new website?", "Not always. We review your current site first. Some problems need small changes; others need a redesign."],
-  ["Can you help us get more enquiries?", "We make it easier to contact you. More visits and sales also depend on demand and your offer."],
+  ["Can you help us get more enquiries?", "We make your services clear and help visitors contact you. Enquiries also depend on how many people visit and what you offer."],
   ["How long does a project take?", "A focused landing page can take around 10 business days. Larger projects depend on the work and content needed. We agree the timeline upfront."],
-  ["How do we get started?", "Request a quote or book a discovery call. We’ll review your needs and recommend a scope."],
+  ["How do we get started?", "Request a quote or book a discovery call. We’ll discuss what you need and explain the next steps."],
 ];
 const process = [
-  ["Discover", "Understand your business and customers."],
-  ["Review", "Find what gets in the way."],
-  ["Design & build", "Design and improve your digital experience."],
-  ["Improve", "Review what works and keep improving."],
+  ["Discover", "Tell us about your business and what you need."],
+  ["Review", "We check your site and find what needs work."],
+  ["Design & build", "We build your new site or improve your current one."],
+  ["Improve", "We review the site and make agreed improvements."],
 ];
 
 function List({ items }) {
@@ -40,8 +40,8 @@ function List({ items }) {
 function Section({ id, title, children }) {
   return <section className="sf-section" id={id}><div className="sf-container"><div className="sf-heading"><h2>{title}</h2></div>{children}</div></section>;
 }
-function Actions() {
-  return <div className="actions"><ContactButton channel="quote" /><ContactButton label="Book a Discovery Call" secondary /></div>;
+function Actions({ audit = false }) {
+  return <div className="actions"><ContactButton channel={audit ? "audit" : "quote"} label={audit ? "Get a Free Website Audit" : undefined} /><ContactButton channel={audit ? "quote" : "booking"} label={audit ? "Get a Quote" : "Book a Discovery Call"} secondary /></div>;
 }
 
 export function StudioHome() {
@@ -49,55 +49,47 @@ export function StudioHome() {
     <div className="sf-home">
       <section className="sf-hero sf-wide sf-hero-text-only" id="hero">
         <div className="sf-hero-copy">
-          <h1>Turn website visitors<br /> into qualified <em>enquiries.</em></h1>
-          <div className="hero-primary-actions"><Actions /></div>
+          <h1>Make it easier for customers<br /> to <em>choose you.</em></h1>
+          <div className="hero-primary-actions"><Actions audit /></div>
           <div className="hero-intro">
-            <p>We build websites and improve digital experiences that help customers get in touch.</p>
+            <p>We build new websites and revamp existing ones. Make it easier for customers to find you and get in touch.</p>
             <div className="hero-actions">
-              <a className="sf-small-link" href="#how-it-works">Explore Our Approach <Icon name="arrowUpRight" /></a>
+              <a className="sf-small-link" href="#how-it-works">See How We Work <Icon name="arrowUpRight" /></a>
             </div>
           </div>
         </div>
       </section>
 
-      <Section id="services" title="Better experiences. More meaningful enquiries.">
+      <Section id="services" title="A clear website. An easier next step.">
         <ServiceStack services={services} />
       </Section>
 
-      <Section id="problem" title="Attention needs a next step.">
-        <p className="pricing-intro">Visitors leave when the journey isn’t clear.</p>
+      <Section id="problem" title="Is your website making things harder?">
+        <p className="pricing-intro">People leave when they can’t find what they need.</p>
         <div className="sf-comparison">
-          <div><h3>Interest gets lost.</h3><List items={["Unclear services", "Hard-to-find information", "No simple way to enquire"]} /></div>
-          <div><h3>Make it easy to choose you.</h3><List items={["Clear service information", "Trust at every step", "A simple route to contact"]} /></div>
+          <div><h3>What gets in the way.</h3><List items={["Unclear services", "Hard-to-find information", "No simple way to enquire"]} /></div>
+          <div><h3>Make it easy to choose you.</h3><List items={["Clear service information", "Helpful answers", "Easy ways to get in touch"]} /></div>
         </div>
       </Section>
 
       <div className="sf-container"><div className="sf-callout">
-        <h2>Give your next customer a clear next step.</h2>
-        <p>Let’s find what’s getting in the way.</p>
-        <Actions />
+        <h2>Make your website work better.</h2>
+        <p>Tell us what needs to change.</p>
+        <Actions audit />
       </div></div>
 
 
-      <Section id="how-it-works" title="A clear plan. A better experience.">
+      <Section id="how-it-works" title="How we work.">
         <div className="sf-process">{process.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
       </Section>
 
-      <Section id="quote" title="A quote built around your business.">
-        <div className="quote-layout">
-          <div className="quote-context">
-            <p>Pricing depends on your pages, design and features. Share your needs for a clear quote.</p>
-            <div className="quote-pricing-guide">
-              <h3>What affects the price?</h3>
-              <List items={["Pages and content", "Design and features", "Access needs", "Your timeline"]} />
-              <p>Your quote lists the work, timeline and full cost. Any hosting or software fees are shown separately.</p>
-            </div>
-          </div>
+      <Section id="quote" title="Tell us what you need.">
+        <div className="quote-layout quote-layout-form-only">
           <EnquiryForm />
         </div>
       </Section>
 
-      <Section id="industries" title="Designed around the way your customers buy.">
+      <Section id="industries" title="Websites for businesses like yours.">
         <div className="sf-industry-pills">{["Healthcare", "Dental", "Home services", "Solar & renewable energy", "Security", "Professional services", "B2B"].map(name => <a key={name} href="#quote">{name}<Icon name="arrowUpRight" /></a>)}</div>
       </Section>
 
@@ -106,8 +98,8 @@ export function StudioHome() {
       </Section>
 
       <section id="contact" className="sf-container sf-last"><div className="sf-callout">
-        <h2>Ready for a better customer journey?</h2>
-        <Actions />
+        <h2>Ready to improve your website?</h2>
+        <Actions audit />
       </div></section>
     </div>
   );

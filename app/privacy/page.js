@@ -1,7 +1,7 @@
 import { LegalPage } from "@/components/sections/GrowthPages";
 export const metadata = {
   robots: { index: false, follow: true },
-  title: "Privacy Policy | Le Fond Preview",
+  title: "Privacy Policy | Le Fond Studio",
   alternates: { canonical: "/privacy" },
 };
 export default function Privacy() {

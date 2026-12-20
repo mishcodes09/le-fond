@@ -587,3 +587,23 @@ h1, h2, h3, h4 { font-weight: 500; }
 .sf-home .sf-industry-pills > a:nth-child(3n+2) { background: var(--brand-blue); color: var(--ink); }
 .quick-options .quick-book { color: var(--ink); }
 .footer { background: var(--ink); }
+
+/* Keep the problem introduction together and the quote form centred. */
+#problem .sf-heading { margin-bottom: 14px; }
+#problem .sf-heading h2 { margin-bottom: 0; }
+#problem .pricing-intro { margin-top: 0; }
+#quote .quote-layout-form-only { grid-template-columns: minmax(0, 1fr); max-width: 900px; margin-inline: auto; }
+
+/* Direct quote requests and a separate short website audit form. */
+.enquiry-fields { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.enquiry-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.quote-form .quote-note a, .quote-review .quote-note a, .form-error a { text-decoration: underline; text-underline-offset: 3px; }
+.form-error { color: var(--ink); border: 2px solid currentColor; border-radius: 12px; padding: 16px; line-height: 1.5; }
+.audit-form-container { max-width: 900px; }
+.quote-form button:disabled, .quote-review button:disabled { opacity: .65; cursor: wait; transform: none; }
+
+.legal-copy { max-width: 900px; }
+.legal-copy h2 { margin-top: 2rem; margin-bottom: 1rem; }
+.legal-copy p, .legal-copy li { line-height: 1.65; }
+.legal-copy ul { list-style: disc; padding-left: 1.5rem; }
+.legal-copy a:not(.button) { text-decoration: underline; text-underline-offset: 3px; }

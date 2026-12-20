@@ -1,77 +1,116 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState } from "react";
-import { contact } from "@/lib/contact";
+import { contact, web3forms } from "@/lib/contact";
+import { projectTypes, budgets, timelines, validateEnquiry } from "@/lib/enquiries";
 
-const initial = { service: "", goal: "", budget: "", timeline: "", role: "", name: "", company: "", email: "", phone: "", location: "", website: "" };
-const labels = { service: "Project type", goal: "Project goals", budget: "Budget", timeline: "Timeline", role: "Decision-making role", name: "Name", company: "Business", email: "Email", phone: "Phone", location: "Location", website: "Website" };
-const steps = ["Your project", "Budget & timing", "Your details"];
+const initial = { service: "", website: "", goal: "", budget: "", timeline: "", name: "", email: "", phone: "", company_url: "" };
+const labels = { service: "Project type", website: "Website", goal: "What needs changing", budget: "Budget", timeline: "Timing", name: "Name", email: "Email", phone: "Phone" };
 
-export function EnquiryForm() {
+export function EnquiryForm({ kind = "quote" }) {
+  const audit = kind === "audit";
   const [step, setStep] = useState(0);
   const [values, setValues] = useState(initial);
   const [review, setReview] = useState(false);
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
   const heading = useRef(null);
+  const submitting = useRef(false);
+  function focusHeading() { requestAnimationFrame(() => heading.current?.focus()); }
   function update(event) {
-    const { name, value } = event.target;
     event.target.setCustomValidity("");
-    setValues(previous => ({ ...previous, [name]: value }));
+    setValues(previous => ({ ...previous, [event.target.name]: event.target.value }));
+    setError("");
   }
-  function move(next) {
-    setStep(next);
-    requestAnimationFrame(() => heading.current?.focus());
-  }
-  function submit(event) {
+  function move(next) { setStep(next); setError(""); focusHeading(); }
+  function continueForm(event) {
     event.preventDefault();
     for (const field of event.currentTarget.elements) {
       if (field.required && typeof field.value === "string" && !field.value.trim()) {
-        field.setCustomValidity("Please enter a value.");
+        field.setCustomValidity("Please fill in this field.");
         field.reportValidity();
         return;
       }
     }
-    if (step < 2) move(step + 1);
-    else {
-      setReview(true);
-      requestAnimationFrame(() => heading.current?.focus());
-    }
+    if (audit) send();
+    else if (step === 0) move(1);
+    else { setReview(true); focusHeading(); }
   }
-  const message = "Hi Le Fond, I’d like a quote for my project.\n\n" + Object.entries(values).filter(([, value]) => value.trim()).map(([key, value]) => `${labels[key]}: ${value.trim()}`).join("\n\n");
-  const draftUrl = `${contact.whatsappUrl}?text=${encodeURIComponent(message)}`;
-  return (
-    <div className="quote-form-shell">
-      <ol className="quote-progress" aria-label="Quote request steps">
-        {steps.map((title, index) => <li key={title} className={index <= step ? "is-active" : ""} aria-current={!review && step === index ? "step" : undefined}><span>{index + 1}</span>{title}</li>)}
-      </ol>
-      {review ? (
-        <div className="quote-review">
-          <h3 tabIndex={-1} ref={heading}>Review your quote request.</h3>
-          <p>Review your details, then send your request on WhatsApp.</p>
-          <dl>{Object.entries(values).filter(([, value]) => value.trim()).map(([key, value]) => <div key={key}><dt>{labels[key]}</dt><dd>{value}</dd></div>)}</dl>
-          <div className="quote-form-actions"><button className="button secondary" type="button" onClick={() => { setReview(false); move(0); }}>Edit request</button><a className="button quote-send" href={draftUrl} target="_blank" rel="noopener noreferrer">Send Quote Request via WhatsApp</a></div>
-          <p className="quote-note">Your request reaches us only after you press Send in WhatsApp.</p>
-        </div>
-      ) : (
-        <form className="quote-form" onSubmit={submit}>
-          <h3 tabIndex={-1} ref={heading}>{steps[step]}</h3>
-          {step === 0 && <>
-            <label>What do you need help with?<select name="service" value={values.service} onChange={update} required><option value="" disabled>Select a project type</option><option>New website</option><option>Website redesign</option><option>Landing page</option><option>Conversion optimisation</option><option>Digital experience improvement</option><option>Website audit</option><option>I’d like guidance</option></select></label>
-            <label>What would you like to achieve?<textarea name="goal" value={values.goal} onChange={update} required minLength={20} maxLength={2000} rows={5} placeholder="Tell us about your business, the challenge and what a successful project would look like." /></label>
+  async function send() {
+    if (submitting.current) return;
+    submitting.current = true;
+    setStatus("sending");
+    setError("");
+    try {
+      const data = validateEnquiry({ kind, ...values });
+      if (values.company_url) throw new Error("We couldn’t send this request. Please email us instead.");
+      const accessKey = audit
+        ? web3forms.auditAccessKey || web3forms.accessKey
+        : web3forms.accessKey;
+      if (!accessKey) throw new Error("Online requests aren’t available yet. Please email us.");
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...data, access_key: accessKey, botcheck: false,
+          subject: audit ? "Le Fond: free website audit request" : "Le Fond: quote request",
+          from_name: "Le Fond Studio", replyto: data.email,
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        throw new Error(response.status === 429
+          ? "We’re receiving too many requests right now. Please try again later or email us."
+          : "We couldn’t send your request. Please try again or email us.");
+      }
+      setStatus("success"); setValues(initial); focusHeading();
+    } catch (failure) {
+      setStatus("error");
+      setError(failure.name === "TimeoutError" || failure.name === "AbortError"
+        ? "We couldn’t confirm your request. Please try again or email us."
+        : failure.message === "Failed to fetch" ? "Please check your connection and try again." : failure.message);
+    } finally { submitting.current = false; }
+  }
+  const sending = status === "sending";
+  const failure = error && <p className="form-error" role="alert">{error} You can also <a href={`mailto:${contact.email}`}>email Le Fond</a>. Your answers are still here.</p>;
+  const note = <p className="quote-note">We’ll reply by email within 24 hours. We keep enquiries for six months after our last contact. <Link href="/privacy">Privacy information</Link>.</p>;
+  return <div className="quote-form-shell" aria-busy={sending}>
+    {status === "success" ? <div className="quote-review" role="status">
+      <h3 tabIndex={-1} ref={heading}>Thanks—we’ve received your {audit ? "audit" : "quote"} request.</h3>
+      <p>{audit ? "We’ll email you within 24 hours about your free website audit." : "We’ll review your project and email you within 24 hours."}</p>
+      <p className="quote-note">{audit ? "The audit is free. Any website changes are quoted separately." : "Your price will be confirmed in a written quote."}</p>
+    </div> : <>
+      {!audit && <ol className="quote-progress" aria-label="Quote request steps">
+        {["Your project", "Your details"].map((title, index) => <li key={title} className={index <= step ? "is-active" : ""} aria-current={!review && step === index ? "step" : undefined}><span>{index + 1}</span>{title}</li>)}
+      </ol>}
+      {review ? <div className="quote-review">
+        <h3 tabIndex={-1} ref={heading}>Check your request.</h3><p>Send it here. We’ll reply by email.</p>
+        <dl>{Object.entries(values).filter(([key, value]) => labels[key] && value.trim()).map(([key, value]) => <div key={key}><dt>{labels[key]}</dt><dd>{value}</dd></div>)}</dl>
+        {failure}
+        <div className="quote-form-actions"><button className="button secondary" type="button" disabled={sending} onClick={() => { setReview(false); move(0); }}>Edit Request</button><button className="button quote-send" type="button" disabled={sending} onClick={send}>{sending ? "Sending…" : "Request My Quote"}</button></div>
+        {note}
+      </div> : <form className="quote-form" onSubmit={continueForm}>
+        <h3 tabIndex={-1} ref={heading}>{audit ? "Get your free website audit." : step === 0 ? "Your project" : "Where should we reply?"}</h3>
+        {audit && <p>Share your website and what’s bothering you. We’ll review it and email you our feedback.</p>}
+        <fieldset disabled={sending} className="enquiry-fields">
+          <legend className="sr-only">{audit ? "Website audit request" : step === 0 ? "Project details" : "Contact details"}</legend>
+          {(audit || step === 0) && <>
+            {!audit && <label>What do you need?<select name="service" value={values.service} onChange={update} required><option value="" disabled>Choose a project type</option>{projectTypes.map(item => <option key={item}>{item}</option>)}</select></label>}
+            <label>Your website {!audit && <span>(optional)</span>}<input name="website" type="url" value={values.website} onChange={update} required={audit} maxLength={300} placeholder="https://yourbusiness.co.za" autoComplete="url" /></label>
+            <label>{audit ? "What’s your main concern?" : "What would you like to change?"}<textarea name="goal" value={values.goal} onChange={update} required minLength={10} maxLength={2000} rows={3} placeholder={audit ? "For example: people struggle to find our services." : "Tell us what you need from your website."} /></label>
+            {!audit && <div className="quote-field-pair"><label>Your budget<select name="budget" value={values.budget} onChange={update} required><option value="" disabled>Choose a budget range</option>{budgets.map(item => <option key={item}>{item}</option>)}</select></label><label>When would you like to start?<select name="timeline" value={values.timeline} onChange={update} required><option value="" disabled>Choose a start date</option>{timelines.map(item => <option key={item}>{item}</option>)}</select></label></div>}
           </>}
-          {step === 1 && <>
-            <label>What budget have you set aside?<select name="budget" value={values.budget} onChange={update} required><option value="" disabled>Select a budget range</option><option>Under R10,000</option><option>R10,000–R25,000</option><option>R25,000–R50,000</option><option>R50,000–R100,000</option><option>R100,000+</option><option>I need guidance on budget</option></select></label>
-            <label>When would you like to get started?<select name="timeline" value={values.timeline} onChange={update} required><option value="" disabled>Select a timeline</option><option>Within a month</option><option>In 1–3 months</option><option>In 3–6 months</option><option>My timeline is flexible</option></select></label>
-            <label>What is your role in the project?<select name="role" value={values.role} onChange={update} required><option value="" disabled>Select your role</option><option>Owner or final decision-maker</option><option>Project lead making a recommendation</option><option>Part of the decision-making team</option><option>Researching options for someone else</option></select></label>
+          {(audit || step === 1) && <>
+            {!audit && <label>Your name<input name="name" value={values.name} onChange={update} required maxLength={100} autoComplete="name" /></label>}
+            <label>Email address<input name="email" type="email" value={values.email} onChange={update} required maxLength={150} autoComplete="email" /></label>
+            {!audit && <label>Phone number <span>(optional)</span><input name="phone" type="tel" value={values.phone} onChange={update} minLength={7} maxLength={30} autoComplete="tel" /></label>}
           </>}
-          {step === 2 && <>
-            <div className="quote-field-pair"><label>Your name<input name="name" value={values.name} onChange={update} required maxLength={100} autoComplete="name" /></label><label>Business name<input name="company" value={values.company} onChange={update} required maxLength={150} autoComplete="organization" /></label></div>
-            <div className="quote-field-pair"><label>Email address<input type="email" name="email" value={values.email} onChange={update} required maxLength={150} autoComplete="email" /></label><label>Contact number<input type="tel" name="phone" value={values.phone} onChange={update} required minLength={7} maxLength={30} autoComplete="tel" /></label></div>
-            <label>Where is your business based?<input name="location" value={values.location} onChange={update} required maxLength={150} placeholder="City and country" autoComplete="address-level2" /></label>
-            <label>Current website <span>(optional)</span><input type="url" name="website" value={values.website} onChange={update} maxLength={300} placeholder="https://yourbusiness.com" autoComplete="url" /></label>
-          </>}
-          <div className="quote-form-actions">{step > 0 && <button type="button" className="button secondary" onClick={() => move(step - 1)}>{step === 1 ? "Edit Project" : "Edit Budget & Timing"}</button>}<button className="button quote-next" type="submit">{["Set Budget & Timing", "Add Contact Details", "Review Quote Request"][step]}</button></div>
-          <p className="quote-note">After review, you’ll send your request through WhatsApp.</p>
-        </form>
-      )}
-    </div>
-  );
+          <div className="enquiry-trap" aria-hidden="true"><label>Leave this empty<input name="company_url" value={values.company_url} onChange={update} tabIndex={-1} autoComplete="off" /></label></div>
+        </fieldset>
+        {failure}
+        <div className="quote-form-actions">{!audit && step > 0 && <button type="button" className="button secondary" onClick={() => move(0)}>Edit Project</button>}<button className="button quote-next" type="submit" disabled={sending}>{sending ? "Sending…" : audit ? "Request My Free Audit" : step === 0 ? "Add Contact Details" : "Review My Request"}</button></div>
+        {note}
+      </form>}
+    </>}
+  </div>;
 }

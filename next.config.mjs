@@ -9,7 +9,7 @@ const nextConfig = {
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self'",
-      `connect-src 'self'${development ? " ws: wss:" : ""}`,
+      `connect-src 'self' https://api.web3forms.com${development ? " ws: wss:" : ""}`,
       "base-uri 'self'",
       "form-action 'self'",
       "object-src 'none'",

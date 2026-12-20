@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 function Top() { return null; }
-function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s build a better customer journey.</h2><p>Tell us what your business needs.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
+function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s make your website work better.</h2><p>Tell us what your business needs.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
 export function AboutPage() {
   return (
     <>
@@ -17,7 +17,7 @@ export function AboutPage() {
           <div className="actions">
             <ContactButton />
             <a href="/#how-it-works" className="text-link">
-              Explore our approach
+              See how we work
             </a>
           </div>
         </div>
@@ -26,31 +26,31 @@ export function AboutPage() {
         <div className="wrap">
           <Top label="Our approach" index="01" />
           <h2 className="headline">
-            Focused on the process.
+            Clear steps.
             <br />
-            <span className="muted">Grounded in your business.</span>
+            <span className="muted">Built around your business.</span>
           </h2>
           <div className="about-principles">
             {[
               [
                 "01",
-                "Start with the gap",
-                "Understand your customers before choosing the tools.",
+                "Understand your business",
+                "Learn what your customers need from your website.",
               ],
               [
                 "02",
                 "Design around people",
-                "Make each interaction clear, useful and easy.",
+                "Help people find information and get in touch.",
               ],
               [
                 "03",
-                "Define the work",
-                "Agree the scope, responsibilities and goals before building.",
+                "Agree the plan",
+                "Agree what we’ll build, who does what and when.",
               ],
               [
                 "04",
-                "Make the next step visible",
-                "Make every handoff clear. Review what works and improve.",
+                "Review the result",
+                "Check the site together and make agreed improvements.",
               ],
             ].map(([n, t, d]) => (
               <article key={n}>
@@ -67,80 +67,58 @@ export function AboutPage() {
   );
 }
 export function ContactPage() {
-  return <><section className="inner-hero contact-hero"><div className="wrap"><h1>Let’s talk about your project.</h1><p className="lede">Tell us what you need. We’ll recommend a scope and prepare a tailored quote.</p></div></section><section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>A considered starting point.</h2><p>Share your project, budget and timeline.</p><div className="actions"><ContactButton label="Book a Discovery Call" /><ContactButton channel="whatsapp" secondary /></div><p>South Africa · Working internationally</p></div><EnquiryForm /></div></section></>;
+  return <><section className="inner-hero contact-hero"><div className="wrap"><h1>Let’s talk about your project.</h1><p className="lede">Tell us what you need. We’ll explain the work and send you a quote.</p></div></section><section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>Start with your website.</h2><p>Share your project, budget and timeline.</p><div className="actions"><ContactButton label="Book a Discovery Call" /><ContactButton channel="whatsapp" secondary /></div><p>South Africa · Working internationally</p></div><EnquiryForm /></div></section></>;
 }
 export function LegalPage({ type }) {
   const privacy = type === "privacy";
-  return (
-    <>
-      <section className="inner-hero">
-        <div className="wrap">
-          <p className="kicker">Website preview</p>
-          <h1>{privacy ? "Privacy Policy" : "Terms"}</h1>
-          <p className="lede">
-            {privacy
-              ? "Privacy information for this design preview."
-              : "Information about using this design preview."}{" "}
-            The final business policy will be provided before public launch.
-          </p>
-        </div>
-      </section>
-      <section className="section">
-        <div className="wrap prose">
-          {privacy ? (
-            <>
-              <h2>Contact details and enquiries</h2>
-              <p>
-                WhatsApp and email links open the relevant communication
-                service. Booking links open Cal.com. Audit requests open a prefilled WhatsApp draft. The enquiry form passes the details you enter to WhatsApp for you to review and send; this website does not store the enquiry. The quote form asks for project goals, budget, timing, decision-making role and business contact information. These details stay in the form until you choose to open a WhatsApp draft.
-              </p>
-              <h2>Theme preference</h2>
-              <p>
-                The site stores your chosen dark or light theme in your
-                browser’s local storage under “lefond-studio-theme”. This
-                preference stays on this device and can be cleared through your
-                browser settings.
-              </p>
-              <h2>Before collecting enquiries</h2>
-              <p>
-                The final policy must identify the business contact, the
-                information collected, its purpose, recipients, retention
-                arrangements and the way to make a privacy request. Those
-                details will be supplied when the contact and form services are
-                connected.
-              </p>
-            </>
-          ) : (
-            <>
-              <h2>A preview, not a live service</h2>
-              <p>
-                This website demonstrates the proposed Le Fond services and
-                design. Contact links open Cal.com, WhatsApp or your email app.
-                Simulated workflows do not place orders, book appointments or
-                send communications.
-              </p>
-              <h2>Scope and indicative pricing</h2>
-              <p>
-                Quotes are prepared after reviewing your project requirements and depend on agreed scope.
-                Software licences, usage, media spend and applicable VAT are
-                confirmed in a proposal. No lead volume, revenue or conversion
-                result is guaranteed.
-              </p>
-              <h2>Final engagement terms</h2>
-              <p>
-                Project scope, deliverables, responsibilities, payment, support,
-                data handling and other engagement terms must be agreed before
-                work starts. This preview does not replace those agreements.
-              </p>
-            </>
-          )}
-          <div className="actions">
-            <Link href="/contact" className="button secondary">
-              Contact options <Icon name="arrowUpRight" />
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+  return <>
+    <section className="inner-hero"><div className="wrap">
+      <h1>{privacy ? "Privacy Policy" : "Website Terms"}</h1>
+      <p className="lede">{privacy ? "How we handle your details when you visit or contact us." : "What to expect when you use our website or request our services."}</p>
+    </div></section>
+    <section className="section"><div className="wrap prose legal-copy">
+      <p>Last updated: 20 December 2026.</p>
+      <h2>Who we are</h2>
+      <p>Le Fond Studio is operated by Fond Labs PTY LTD, South Africa. Our business address is 3 Inglenook Place. You can contact us at <a href="mailto:contact@lefondstudio.co.za">contact@lefondstudio.co.za</a>.</p>
+      {privacy ? <>
+        <h2>What we collect</h2>
+        <ul>
+          <li>Quote requests: your name, email, project type, goals, budget and timing. Your website and phone number are optional.</li>
+          <li>Free audit requests: your website, main concern and email address.</li>
+          <li>Messages and bookings: the details you choose to share through email, WhatsApp or Cal.com.</li>
+          <li>Technical information: our hosting and form providers may process your IP address, browser details and request time to deliver the site and prevent abuse.</li>
+        </ul>
+        <p>Required fields help us understand and reply to your request. You can choose not to provide them, but the form cannot be sent without them. Please do not include passwords, payment details or sensitive customer information.</p>
+        <h2>How we use your details</h2>
+        <p>We use your information to review your request, prepare an audit or quote, reply to you and manage any agreed work. We also use relevant technical information to keep the website secure. Sending a request does not subscribe you to marketing emails.</p>
+        <h2>Who processes your information</h2>
+        <p>Web3Forms processes form submissions and sends them to our business email. Vercel hosts this website. Our email provider handles email replies. If you choose WhatsApp or Cal.com, those services process the information you share with them under their own policies.</p>
+        <p>These providers may process information outside South Africa. Web3Forms operates from India and uses international infrastructure. Its <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> explains its processing and safeguards. We do not sell enquiry details.</p>
+        <h2>How long we keep enquiries</h2>
+        <p>For enquiries that do not become projects, we keep your details for up to six months after our last contact. Records linked to an agreed project, a legal requirement or an unresolved dispute may need to be kept longer. You can ask us about deletion at any time.</p>
+        <p>Web3Forms records are set to expire after 90 days; automatic deletion may take a few more days. Enquiry emails are kept for up to six months after our last contact. A dashboard history limit is not a deletion period.</p>
+        <h2>Browser storage</h2>
+        <p>This website does not use advertising pixels or add analytics scripts. It may remember your theme choice on your device. Unsent form answers stay in the open page and are not saved by the website when you leave or refresh it. Hosting and security providers may use necessary technical storage.</p>
+        <h2>Your privacy choices</h2>
+        <p>You can ask to see or correct your personal information, request deletion where applicable, or object to its use. Email <a href="mailto:contact@lefondstudio.co.za">contact@lefondstudio.co.za</a>. We may ask for enough information to confirm that the request is yours.</p>
+        <p>You can also contact South Africa’s Information Regulator at <a href="mailto:enquiries@inforegulator.org.za">enquiries@inforegulator.org.za</a> or use its <a href="https://inforegulator.org.za/complaints/" target="_blank" rel="noopener noreferrer">complaints process</a>.</p>
+      </> : <>
+        <h2>Using this website</h2>
+        <p>You may browse our services and send genuine enquiries. Please do not misuse the forms, send spam, upload harmful content or try to disrupt the website.</p>
+        <h2>Free website audits</h2>
+        <p>Requesting an audit is free. We review the website address and concern you provide and reply by email. An audit is general feedback, not a full security test or a promise of particular results. Any design or development work is quoted separately.</p>
+        <h2>Quotes and project work</h2>
+        <p>Sending a request does not place an order, create a paid project or confirm a booking. We aim to reply within 24 hours. We confirm the work, price, timeline and responsibilities in writing before work begins.</p>
+        <p>Payment, changes, revisions, ownership, cancellation and support are set out in your project agreement. Hosting, software and other third-party costs are confirmed in the quote where they apply. No payment is collected by the forms on this website.</p>
+        <h2>Results and timelines</h2>
+        <p>We design websites to make information and next steps clearer. We do not guarantee visitor numbers, enquiries, search rankings or sales. Delivery dates depend on the agreed work and the content or approvals needed from you.</p>
+        <h2>Content and third-party services</h2>
+        <p>Our website content and branding belong to Fond Labs PTY LTD or their respective owners. Please ask before reusing them. You keep ownership of material you send us, and allow us to review it for your request.</p>
+        <p>Links to Web3Forms, Cal.com, WhatsApp and other services are provided for convenience. Their own terms and privacy policies apply when you use them. We cannot guarantee continuous access to third-party services.</p>
+        <h2>Your rights and questions</h2>
+        <p>These website terms do not remove rights you have under applicable law. South African law applies, subject to mandatory rights that may apply elsewhere. Contact <a href="mailto:contact@lefondstudio.co.za">contact@lefondstudio.co.za</a> with questions.</p>
+      </>}
+      <div className="actions"><Link href="/contact" className="button secondary">Contact Le Fond <Icon name="arrowUpRight" /></Link></div>
+    </div></section>
+  </>;
 }
