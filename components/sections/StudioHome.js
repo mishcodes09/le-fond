@@ -1,3 +1,7 @@
+import Link from "next/link";
+import { ProjectCards } from "./ProjectCards";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { faqSchema } from "@/lib/seo";
 import { Icon } from "@/components/ui/Icon";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
@@ -47,12 +51,13 @@ function Actions({ audit = false }) {
 export function StudioHome() {
   return (
     <div className="sf-home">
+      <JsonLd data={faqSchema(faqs)} />
       <section className="sf-hero sf-wide sf-hero-text-only" id="hero">
         <div className="sf-hero-copy">
           <h1>Make it easier for customers<br /> to <em>choose you.</em></h1>
           <div className="hero-primary-actions"><Actions audit /></div>
           <div className="hero-intro">
-            <p>We build new websites and revamp existing ones. Make it easier for customers to find you and get in touch.</p>
+            <p>New websites and website revamps for medical practices, dentists and trade businesses. Based in South Africa, working internationally.</p>
             <div className="hero-actions">
               <a className="sf-small-link" href="#how-it-works">See How We Work <Icon name="arrowUpRight" /></a>
             </div>
@@ -62,6 +67,12 @@ export function StudioHome() {
 
       <Section id="services" title="A clear website. An easier next step.">
         <ServiceStack services={services} />
+        <div className="related-links"><Link href="/website-redesign">Website redesign services</Link><Link href="/pricing">What affects website redesign cost?</Link></div>
+      </Section>
+
+      <Section id="projects" title="See what we build.">
+        <ProjectCards />
+        <div className="section-link"><Link className="text-link" href="/work">Explore our website projects <Icon name="arrowUpRight" /></Link></div>
       </Section>
 
       <Section id="problem" title="Is your website making things harder?">
@@ -90,11 +101,15 @@ export function StudioHome() {
       </Section>
 
       <Section id="industries" title="Websites for businesses like yours.">
-        <div className="sf-industry-pills">{["Healthcare", "Dental", "Home services", "Solar & renewable energy", "Security", "Professional services", "B2B"].map(name => <a key={name} href="#quote">{name}<Icon name="arrowUpRight" /></a>)}</div>
+        <div className="sf-industry-pills">{[["Medical practices", "/medical-practice-website-design"], ["Dental practices", "/dental-website-design"], ["Orthodontists", "/orthodontist-website-design"], ["Trades", "/website-design-for-tradesmen"], ["Construction & contractors", "/contractor-website-design"]].map(([name, href]) => <Link key={name} href={href}>{name}<Icon name="arrowUpRight" /></Link>)}</div>
       </Section>
 
       <Section id="faq" title="Good questions. Clear answers.">
         <div className="faq">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+      </Section>
+
+      <Section id="guides" title="Not sure where to start?">
+        <article className="guide-card"><h3><Link href="/guides/why-your-website-is-not-getting-enquiries">Why is my website not getting enquiries?</Link></h3><p>Check what brings people to your site and what stops them getting in touch.</p><Link className="text-link" href="/guides/why-your-website-is-not-getting-enquiries">Read the website guide</Link></article>
       </Section>
 
       <section id="contact" className="sf-container sf-last"><div className="sf-callout">

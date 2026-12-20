@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { ContactButton } from "@/components/ui/ContactButton";
+import { EnquiryForm } from "@/components/ui/EnquiryForm";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs, faqSchema } from "@/lib/seo";
+import { getService } from "@/lib/service-pages";
+import { getProject } from "@/lib/projects";
+import { site } from "@/lib/site";
+
+export function ServicePage({ page }) {
+  const project = getProject(page.project);
+  return <>
+    <JsonLd data={breadcrumbs([{ name: page.label, path: `/${page.slug}` }])} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "@id": `${site.url}/${page.slug}#service`, name: page.label, description: page.description, url: `${site.url}/${page.slug}`, provider: { "@id": `${site.url}/#organisation` }, areaServed: ["South Africa", "United Kingdom", "United States", "Europe"] }} />
+    <JsonLd data={faqSchema(page.faqs)} />
+    <section className="inner-hero service-hero"><div className="wrap">
+      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{page.label}</span></nav>
+      <h1>{page.heading}</h1><p className="lede">{page.intro}</p><p className="service-audience">{page.audience}</p>
+      <div className="actions"><ContactButton channel="quote" /><ContactButton channel="audit" secondary /></div>
+    </div></section>
+    <section className="sf-section"><div className="sf-container">
+      <div className="sf-heading"><h2>{page.sectionTitle}</h2></div>
+      <div className="service-detail-grid">{page.sections.map(([title, copy]) => <article key={title}><h3>{title}</h3><p>{copy}</p></article>)}</div>
+    </div></section>
+    <section className="sf-section service-inclusions"><div className="sf-container editorial-split">
+      <div><h2>What we can help with.</h2><p>{page.note}</p></div><ul className="service-checklist">{page.checklist.map(item => <li key={item}>{item}</li>)}</ul>
+    </div></section>
+    {project && <section className="sf-section"><div className="sf-container service-proof"><h2>See the approach in practice.</h2><h3>{project.name}</h3><p>{project.summary}</p><Link className="text-link" href={`/work/${project.slug}`}>View the construction website project</Link></div></section>}
+    <section className="sf-section"><div className="sf-container editorial-split"><h2>Questions about {page.label.toLowerCase()}.</h2><div className="faq">{page.faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+    <section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>Tell us about your website.</h2><p>Share what needs to change. We’ll reply within 24 hours and agree the work before quoting.</p><Link className="text-link" href="/pricing">What affects the price?</Link></div><EnquiryForm /></div></section>
+    <section className="sf-section"><div className="sf-container"><h2>Related website services.</h2><div className="related-links">{page.related.map(slug => { const related = getService(slug); return <Link key={slug} href={`/${slug}`}>{related.label}</Link>; })}<Link href="/guides/why-your-website-is-not-getting-enquiries">Why is my website not getting enquiries?</Link></div></div></section>
+  </>;
+}

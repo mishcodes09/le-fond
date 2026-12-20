@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  async redirects() { return [{ source: "/work/maddlo-construction", destination: "/work/madolo-innovative-construction", permanent: true }]; },
   async headers() {
     const development = process.env.NODE_ENV === "development";
     const monitoringPolicy = [

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { ContactButton } from "@/components/ui/ContactButton";
 const links = [
   ["Services", "/#services"],
-  ["Why Le Fond", "/#problem"],
+  ["Projects", "/work"],
   ["How We Work", "/#how-it-works"],
   ["Get a Quote", "/#quote"],
   ["About", "/about"],

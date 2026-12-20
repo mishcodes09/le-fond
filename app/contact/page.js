@@ -1,17 +1,5 @@
-import { socialMetadata } from "@/lib/site";
+import { pageMetadata, breadcrumbs } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { ContactPage } from "@/components/sections/GrowthPages";
-export const metadata = {
-  title: "Get a Quote | Le Fond Studio",
-  description:
-    "Tell us what you need, your budget and your timeline. Get a quote for a new website or improvements to your current site.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    ...socialMetadata.openGraph,
-    title: "Get a Quote | Le Fond Studio",
-    description: "Get a quote for a new website or improvements to your current site.",
-    url: "/contact",
-  },
-};
-export default function Contact() {
-  return <ContactPage />;
-}
+export const metadata = pageMetadata({ title: "Get a Website Design or Redesign Quote | Le Fond Studio", description: "Tell us about your website project, budget and timing. Request a website design or redesign quote in ZAR, USD, GBP or EUR. We reply within 24 hours.", path: "/contact" });
+export default function Contact() { return <><JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} /><ContactPage /></>; }

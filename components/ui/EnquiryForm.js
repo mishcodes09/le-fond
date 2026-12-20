@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { contact, web3forms } from "@/lib/contact";
-import { projectTypes, budgets, timelines, validateEnquiry } from "@/lib/enquiries";
+import { projectTypes, currencies, budgetOptions, timelines, validateEnquiry } from "@/lib/enquiries";
 
-const initial = { service: "", website: "", goal: "", budget: "", timeline: "", name: "", email: "", phone: "", company_url: "" };
-const labels = { service: "Project type", website: "Website", goal: "What needs changing", budget: "Budget", timeline: "Timing", name: "Name", email: "Email", phone: "Phone" };
+const initial = { service: "", website: "", goal: "", currency: "ZAR", budget: "", timeline: "", name: "", email: "", phone: "", company_url: "" };
+const labels = { service: "Project type", website: "Website", goal: "What needs changing", currency: "Budget currency", budget: "Budget", timeline: "Timing", name: "Name", email: "Email", phone: "Phone" };
 
 export function EnquiryForm({ kind = "quote" }) {
   const audit = kind === "audit";
@@ -19,7 +19,7 @@ export function EnquiryForm({ kind = "quote" }) {
   function focusHeading() { requestAnimationFrame(() => heading.current?.focus()); }
   function update(event) {
     event.target.setCustomValidity("");
-    setValues(previous => ({ ...previous, [event.target.name]: event.target.value }));
+    setValues(previous => ({ ...previous, [event.target.name]: event.target.value, ...(event.target.name === "currency" ? { budget: "" } : {}) }));
     setError("");
   }
   function move(next) { setStep(next); setError(""); focusHeading(); }
@@ -98,7 +98,7 @@ export function EnquiryForm({ kind = "quote" }) {
             {!audit && <label>What do you need?<select name="service" value={values.service} onChange={update} required><option value="" disabled>Choose a project type</option>{projectTypes.map(item => <option key={item}>{item}</option>)}</select></label>}
             <label>Your website {!audit && <span>(optional)</span>}<input name="website" type="url" value={values.website} onChange={update} required={audit} maxLength={300} placeholder="https://yourbusiness.co.za" autoComplete="url" /></label>
             <label>{audit ? "What’s your main concern?" : "What would you like to change?"}<textarea name="goal" value={values.goal} onChange={update} required minLength={10} maxLength={2000} rows={3} placeholder={audit ? "For example: people struggle to find our services." : "Tell us what you need from your website."} /></label>
-            {!audit && <div className="quote-field-pair"><label>Your budget<select name="budget" value={values.budget} onChange={update} required><option value="" disabled>Choose a budget range</option>{budgets.map(item => <option key={item}>{item}</option>)}</select></label><label>When would you like to start?<select name="timeline" value={values.timeline} onChange={update} required><option value="" disabled>Choose a start date</option>{timelines.map(item => <option key={item}>{item}</option>)}</select></label></div>}
+            {!audit && <><div className="quote-field-pair"><label>Budget currency<select name="currency" value={values.currency} onChange={update} required>{currencies.map(currency => <option value={currency.code} key={currency.code}>{currency.label}</option>)}</select></label><label>Your budget<select name="budget" value={values.budget} onChange={update} required><option value="" disabled>Choose a budget range</option>{budgetOptions[values.currency].map(item => <option key={item}>{item}</option>)}</select></label></div><label>When would you like to start?<select name="timeline" value={values.timeline} onChange={update} required><option value="" disabled>Choose a start date</option>{timelines.map(item => <option key={item}>{item}</option>)}</select></label></>}
           </>}
           {(audit || step === 1) && <>
             {!audit && <label>Your name<input name="name" value={values.name} onChange={update} required maxLength={100} autoComplete="name" /></label>}

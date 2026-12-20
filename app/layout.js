@@ -4,6 +4,7 @@ import "./globals.css";
 import "./studio.css";
 import "./system-cards.css";
 import "./studio-refresh.css";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { Navbar } from "@/components/layout/Navbar";
 import { QuickContact } from "@/components/layout/QuickContact";
 import { Footer } from "@/components/layout/Footer";
@@ -44,20 +45,12 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         <Navbar />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: site.name,
-              url: site.url,
-              logo: `${site.url}/images/logo.png`,
-              email: "contact@lefondstudio.co.za",
-              areaServed: "South Africa",
-            }),
-          }}
-        />
+        <JsonLd data={{
+          "@context": "https://schema.org", "@graph": [
+            { "@type": "Organization", "@id": `${site.url}/#organisation`, name: site.name, legalName: "Fond Labs PTY LTD", url: site.url, logo: `${site.url}/images/logo.png`, email: "contact@lefondstudio.co.za", founder: { "@type": "Person", name: "Mihle Mncunzwa", url: `${site.url}/about` }, areaServed: ["South Africa", "United Kingdom", "United States", "Europe"] },
+            { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, publisher: { "@id": `${site.url}/#organisation` }, inLanguage: "en" },
+          ],
+        }} />
         <main id="main">{children}</main>
         <Footer />
         <QuickContact />

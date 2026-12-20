@@ -1,17 +1,9 @@
-import { socialMetadata } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { AboutPage } from "@/components/sections/GrowthPages";
-export const metadata = {
-  title: "About Le Fond Studio | Digital Experiences",
-  description:
-    "We build websites and improve digital experiences around your customers. Learn how Le Fond plans, designs and builds your site.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    ...socialMetadata.openGraph,
-    title: "About Le Fond",
-    description: "Website design and improvements built around your customers.",
-    url: "/about",
-  },
-};
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs } from "@/lib/seo";
+import { site } from "@/lib/site";
+export const metadata = pageMetadata({ title: "About Mihle & Le Fond Studio | Website Design", description: "Meet Mihle Mncunzwa, the designer and developer behind Le Fond Studio. Website design and redesign from South Africa, working internationally.", path: "/about" });
 export default function About() {
-  return <AboutPage />;
+  return <><JsonLd data={breadcrumbs([{ name: "About Le Fond", path: "/about" }])} /><JsonLd data={{ "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@type": "Person", name: "Mihle Mncunzwa", image: `${site.url}/images/mihle-mncunzwa.jpeg`, jobTitle: "Website designer and developer", worksFor: { "@id": `${site.url}/#organisation` }, url: `${site.url}/about` } }} /><AboutPage /></>;
 }

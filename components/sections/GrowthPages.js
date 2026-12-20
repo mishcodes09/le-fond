@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { ContactButton } from "@/components/ui/ContactButton";
@@ -22,6 +23,10 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+      <section className="sf-section"><div className="sf-container founder-section">
+        <Image src="/images/mihle-mncunzwa.jpeg" alt="Mihle Mncunzwa, founder of Le Fond Studio" width={480} height={720} sizes="(max-width: 700px) 80vw, 360px" />
+        <div><h2>Meet Mihle Mncunzwa.</h2><p>I’m the designer and developer behind Le Fond Studio. My work brings together website design, development and clearer content.</p><p>Based in South Africa, I help businesses make their websites easier to understand and use. We can work remotely on a new site or improvements to an existing one.</p><Link className="text-link" href="/work">Explore my website projects</Link></div>
+      </div></section>
       <section className="section">
         <div className="wrap">
           <Top label="Our approach" index="01" />
