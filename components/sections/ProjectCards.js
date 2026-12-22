@@ -6,7 +6,7 @@ import { projects } from "@/lib/projects";
 export function ProjectCards() {
   return <div className="project-grid">{projects.map(project => <article className="project-card" key={project.slug}>
     <Link href={`/work/${project.slug}`} className="project-preview" aria-label={`View ${project.name} project`}>
-      <Image src={project.image} alt={project.imageAlt} width={project.imageWidth || 1265} height={project.imageHeight || 712} sizes="(max-width: 700px) 90vw, 760px" />
+      <span className="project-phone"><span className="project-phone-screen"><Image src={project.mobileImage} alt={project.mobileImageAlt} width={390} height={844} sizes="220px" /></span></span>
     </Link>
     <div className="project-card-copy"><p className="project-category">{project.category}</p><h3><Link href={`/work/${project.slug}`}>{project.name}</Link></h3><p>{project.summary}</p><Link className="text-link" href={`/work/${project.slug}`}>Explore the project <Icon name="arrowUpRight" /></Link></div>
   </article>)}</div>;
