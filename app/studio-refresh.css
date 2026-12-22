@@ -687,26 +687,3 @@ h1, h2, h3, h4 { font-weight: 500; }
  .quick-dock a, .quick-dock button { min-width: 0; }
  .quick-dock a span { white-space: normal; text-align: center; }
 }
-
-/* Accessible before-and-after project comparison. */
-.before-after { margin: 0; min-width: 0; background: var(--surface); border-radius: 24px; overflow: hidden; }
-.comparison-frame { position: relative; aspect-ratio: 1265 / 800; touch-action: pan-y; cursor: ew-resize; user-select: none; }
-.comparison-frame img { object-fit: cover; object-position: top; pointer-events: none; }
-.comparison-before, .comparison-after { position: absolute; inset: 0; }
-.comparison-before { clip-path: inset(0 calc(100% - var(--reveal)) 0 0); }
-.comparison-after { clip-path: inset(0 0 0 var(--reveal)); }
-.comparison-divider { position: absolute; top: 0; bottom: 0; left: clamp(2px, var(--reveal), calc(100% - 2px)); width: 3px; background: #fff; box-shadow: 0 0 0 1px #10283b; pointer-events: none; }
-.comparison-handle { position: absolute; top: 50%; left: clamp(22px, var(--reveal), calc(100% - 22px)); transform: translate(-50%, -50%); display: grid; place-items: center; width: 44px; height: 44px; cursor: ew-resize; isolation: isolate; }
-.comparison-handle::before { content: ""; position: absolute; inset: 6px; z-index: -1; border: 2px solid var(--surface); border-radius: 11px; background: var(--accent); box-shadow: 0 3px 10px #10283b30; }
-.comparison-handle svg { color: var(--ink); }
-.comparison-handle:hover::before { box-shadow: 0 4px 12px #10283b50; }
-.comparison-handle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.comparison-label { position: absolute; top: 12px; padding: 6px 10px; background: #10283b; color: #fff; border-radius: 8px; font-size: 13px; pointer-events: none; }
-.comparison-label-before { left: 12px; } .comparison-label-after { right: 12px; }
-.before-after figcaption { display: grid; gap: 10px; padding: 18px; font-size: 14px; line-height: 1.5; }
-.before-after:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
-.project-card > .before-after { border-radius: 0; align-self: start; }
-
-.comparison-views { display: flex; gap: 8px; }
-.comparison-views button { min-width: 68px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); background: transparent; font-size: 14px; }
-.comparison-views button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
