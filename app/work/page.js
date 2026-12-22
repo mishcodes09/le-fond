@@ -3,7 +3,7 @@ import { ContactButton } from "@/components/ui/ContactButton";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({ title: "Website Design Projects | Le Fond Studio", description: "Explore Le Fond Studio’s website design and development work, including Madolo Innovative Construction. See the structure, design and enquiry routes behind the project.", path: "/work" });
+export const metadata = pageMetadata({ title: "Website Design Projects | Le Fond Studio", description: "Explore Le Fond Studio’s construction website work and independent orthodontic redesign concepts. See layouts, project details and enquiry routes.", path: "/work" });
 export default function WorkPage() {
   return <><JsonLd data={breadcrumbs([{ name: "Projects", path: "/work" }])} />
     <section className="inner-hero"><div className="wrap"><h1>Website projects. Real examples.</h1><p className="lede">A closer look at the websites we design and build.</p></div></section>

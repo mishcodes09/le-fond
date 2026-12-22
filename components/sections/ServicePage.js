@@ -8,7 +8,7 @@ import { getProject } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 export function ServicePage({ page }) {
-  const project = getProject(page.project);
+  const examples = (page.projects || [page.project]).map(getProject).filter(Boolean);
   return <>
     <JsonLd data={breadcrumbs([{ name: page.label, path: `/${page.slug}` }])} />
     <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "@id": `${site.url}/${page.slug}#service`, name: page.label, description: page.description, url: `${site.url}/${page.slug}`, provider: { "@id": `${site.url}/#organisation` }, areaServed: ["South Africa", "United Kingdom", "United States", "Europe"] }} />
@@ -25,7 +25,7 @@ export function ServicePage({ page }) {
     <section className="sf-section service-inclusions"><div className="sf-container editorial-split">
       <div><h2>What we can help with.</h2><p>{page.note}</p></div><ul className="service-checklist">{page.checklist.map(item => <li key={item}>{item}</li>)}</ul>
     </div></section>
-    {project && <section className="sf-section"><div className="sf-container service-proof"><h2>See the approach in practice.</h2><h3>{project.name}</h3><p>{project.summary}</p><Link className="text-link" href={`/work/${project.slug}`}>{project.concept ? "View the independent website concept" : "View the construction website project"}</Link></div></section>}
+    {examples.length > 0 && <section className="sf-section"><div className="sf-container service-proof"><h2>See the approach in practice.</h2><div className={examples.length > 1 ? "editorial-split" : undefined}>{examples.map(project => <article key={project.slug}><h3>{project.name}</h3><p>{project.summary}</p><Link className="text-link" href={`/work/${project.slug}`}>{project.concept ? `Explore ${project.name}` : "View the construction website project"}</Link></article>)}</div></div></section>}
     <section className="sf-section"><div className="sf-container editorial-split"><h2>Questions about {page.label.toLowerCase()}.</h2><div className="faq">{page.faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
     <section className="sf-container sf-last"><div className="sf-callout"><h2>Find out what your website could do better.</h2><p>Get clear feedback on your pages, mobile experience and enquiry routes.</p><div className="actions"><ContactButton channel="audit" /><a className="button secondary" href="#quote">Get a Quote</a></div></div></section>
     <section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>Tell us about your website.</h2><p>Share what needs to change. We’ll reply within 24 hours and agree the work before quoting.</p><Link className="text-link" href="/pricing">What affects the price?</Link></div><EnquiryForm /></div></section>
