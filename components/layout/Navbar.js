@@ -50,14 +50,14 @@ export function Navbar() {
         <div className="nav-tools">
 
           <div className="nav-cta">
-            <ContactButton label="Book a Discovery Call" />
+            <ContactButton channel="audit" />
           </div>
           <button
             ref={trigger}
             className="menu-toggle"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls={open ? "mobile-menu" : undefined}
             onClick={() => setOpen(!open)}
           >
             {open ? "Close" : "Menu"}
@@ -79,7 +79,7 @@ export function Navbar() {
             Contact
           </Link>
           <div className="actions">
-            <ContactButton label="Book a Discovery Call" />
+            <ContactButton channel="audit" />
             <ContactButton channel="quote" />
           </div>
         </nav>

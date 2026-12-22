@@ -29,7 +29,7 @@ const faqs = [
   ["Do I need a new website?", "Not always. We review your current site first. Some problems need small changes; others need a redesign."],
   ["Can you help us get more enquiries?", "We make your services clear and help visitors contact you. Enquiries also depend on how many people visit and what you offer."],
   ["How long does a project take?", "A focused landing page can take around 10 business days. Larger projects depend on the work and content needed. We agree the timeline upfront."],
-  ["How do we get started?", "Request a quote or book a discovery call. We’ll discuss what you need and explain the next steps."],
+  ["How do we get started?", "Request a free website audit. We’ll review your site and explain what could improve. For a new website, request a quote."],
 ];
 const process = [
   ["Discover", "Tell us about your business and what you need."],
@@ -54,10 +54,11 @@ export function StudioHome() {
       <JsonLd data={faqSchema(faqs)} />
       <section className="sf-hero sf-wide sf-hero-text-only" id="hero">
         <div className="sf-hero-copy">
-          <h1>Make it easier for customers<br /> to <em>choose you.</em></h1>
+          <h1>Web design for medical<br /> practices and <em>trades.</em></h1>
+          <p className="hero-support">Make it easier for customers to choose you.</p>
           <div className="hero-primary-actions"><Actions audit /></div>
           <div className="hero-intro">
-            <p>New websites and website revamps for medical practices, dentists and trade businesses. Based in South Africa, working internationally.</p>
+            <p>Web design for medical practices and trades, including dentists, orthodontists and contractors. We build new sites and redesign existing ones. Based in East London, working across South Africa and internationally.</p>
             <div className="hero-actions">
               <a className="sf-small-link" href="#how-it-works">See How We Work <Icon name="arrowUpRight" /></a>
             </div>
@@ -65,15 +66,17 @@ export function StudioHome() {
         </div>
       </section>
 
+      <Section id="projects" title="See what we build.">
+        <ProjectCards />
+        <div className="section-link"><Link className="text-link" href="/work">Explore our website projects <Icon name="arrowUpRight" /></Link></div>
+      </Section>
+
       <Section id="services" title="A clear website. An easier next step.">
         <ServiceStack services={services} />
         <div className="related-links"><Link href="/website-redesign">Website redesign services</Link><Link href="/pricing">What affects website redesign cost?</Link></div>
       </Section>
 
-      <Section id="projects" title="See what we build.">
-        <ProjectCards />
-        <div className="section-link"><Link className="text-link" href="/work">Explore our website projects <Icon name="arrowUpRight" /></Link></div>
-      </Section>
+
 
       <Section id="problem" title="Is your website making things harder?">
         <p className="pricing-intro">People leave when they can’t find what they need.</p>
@@ -85,7 +88,7 @@ export function StudioHome() {
 
       <div className="sf-container"><div className="sf-callout">
         <h2>Make your website work better.</h2>
-        <p>Tell us what needs to change.</p>
+        <p>Start with a free review of your current website.</p>
         <Actions audit />
       </div></div>
 

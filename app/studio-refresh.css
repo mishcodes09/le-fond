@@ -678,3 +678,27 @@ h1, h2, h3, h4 { font-weight: 500; }
  .breadcrumbs { margin-bottom: 22px; }
  .sf-industry-pills > a { white-space: normal; text-align: center; }
 }
+
+/* Audit-led landing pages: clear offer and visible focus on compact screens. */
+.sf-hero .hero-support { max-width: 900px; margin: -12px auto 32px; padding-inline: 24px; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.4; color: var(--ink); }
+.service-hero .actions > .button:first-child { background: var(--accent); color: var(--ink); }
+@media (max-width: 600px) {
+ .nav-cta .button { white-space: normal; line-height: 1.3; text-align: center; }
+ .quick-dock a, .quick-dock button { min-width: 0; }
+ .quick-dock a span { white-space: normal; text-align: center; }
+}
+
+/* Accessible before-and-after project comparison. */
+.before-after { margin: 0; min-width: 0; background: var(--surface); border-radius: 24px; overflow: hidden; }
+.comparison-frame { position: relative; aspect-ratio: 1265 / 800; touch-action: pan-y; cursor: ew-resize; user-select: none; }
+.comparison-frame img { object-fit: cover; object-position: top; pointer-events: none; }
+.comparison-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--reveal)) 0 0); }
+.comparison-divider { position: absolute; top: 0; bottom: 0; left: clamp(2px, var(--reveal), calc(100% - 2px)); width: 3px; background: #fff; box-shadow: 0 0 0 1px #10283b; pointer-events: none; }
+.comparison-handle { position: absolute; top: 50%; left: clamp(28px, var(--reveal), calc(100% - 28px)); transform: translate(-50%, -50%); display: grid; place-items: center; width: 54px; height: 46px; border: 3px solid var(--surface); border-radius: 18px; color: var(--ink); background: var(--accent); box-shadow: 0 4px 14px #10283b30; cursor: ew-resize; }
+.comparison-handle:hover { box-shadow: 0 5px 18px #10283b50; }
+.comparison-handle:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.comparison-label { position: absolute; top: 12px; padding: 6px 10px; background: #10283b; color: #fff; border-radius: 8px; font-size: 13px; pointer-events: none; }
+.comparison-label-before { left: 12px; } .comparison-label-after { right: 12px; }
+.before-after figcaption { display: grid; gap: 10px; padding: 18px; font-size: 14px; line-height: 1.5; }
+.before-after:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+.project-card > .before-after { border-radius: 0; align-self: start; }

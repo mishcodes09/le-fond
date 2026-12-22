@@ -13,9 +13,10 @@ export function QuickContact() {
   const path = usePathname();
   useEffect(() => {
     const update = () => {
-      const quote = document.getElementById("quote") || document.getElementById("audit");
-      const bounds = quote?.getBoundingClientRect();
-      const viewingQuote = bounds && bounds.top < window.innerHeight && bounds.bottom > 0;
+      const viewingQuote = ["quote", "audit"].some(id => {
+        const bounds = document.getElementById(id)?.getBoundingClientRect();
+        return bounds && bounds.top < window.innerHeight && bounds.bottom > 0;
+      });
       setVisible(window.scrollY > 240 && !viewingQuote);
     };
     update();
@@ -45,9 +46,9 @@ export function QuickContact() {
         inert={!visible ? "" : undefined}
         aria-hidden={!visible}
       >
-        <Link href="/#quote">
+        <Link href={contact.auditUrl}>
           <Icon name="grid" />
-          <span>Get a Quote</span>
+          <span>Free Website Audit</span>
         </Link>
         <Link href="/" aria-label="Le Fond home" className="quick-brand">
           <span>LE FOND</span>
@@ -92,6 +93,7 @@ export function QuickContact() {
             <p>Choose how you’d like to talk to Le Fond.</p>
           </header>
           <div className="quick-options">
+            <Link href={contact.auditUrl} onClick={close}><Icon name="grid" /><span><strong>Get a Free Website Audit</strong><small>Find what could work better on your site</small></span><Icon name="arrowUpRight" /></Link>
             <a className="quick-book" href={contact.bookingUrl}>
               <Icon name="calendar" />
               <span>

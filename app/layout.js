@@ -47,7 +47,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <JsonLd data={{
           "@context": "https://schema.org", "@graph": [
-            { "@type": "Organization", "@id": `${site.url}/#organisation`, name: site.name, legalName: "Fond Labs PTY LTD", url: site.url, logo: `${site.url}/images/logo.png`, email: "contact@lefondstudio.co.za", founder: { "@type": "Person", name: "Mihle Mncunzwa", url: `${site.url}/about` }, areaServed: ["South Africa", "United Kingdom", "United States", "Europe"] },
+            { "@type": "Organization", "@id": `${site.url}/#organisation`, name: site.name, legalName: "Fond Labs PTY LTD", url: site.url, logo: `${site.url}/images/logo.png`, email: "contact@lefondstudio.co.za", location: { "@type": "Place", name: "East London, South Africa" }, founder: { "@type": "Person", name: "Mihle Mncunzwa", url: `${site.url}/about` }, areaServed: ["South Africa", "United Kingdom", "United States", "Europe"] },
             { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, publisher: { "@id": `${site.url}/#organisation` }, inLanguage: "en" },
           ],
         }} />
