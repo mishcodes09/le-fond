@@ -716,3 +716,10 @@ h1, h2, h3, h4 { font-weight: 500; }
 @media (max-width: 340px) { .project-phone { --phone-scale: .75; } }
 .project-card-copy { align-self: center; }
 @media (max-width: 600px) { .project-card .project-preview { padding: 24px; } }
+
+/* Native scroll stacking, with room to read tall cards above the contact dock. */
+.project-stack { display: flex; flex-direction: column; gap: 48px; padding-bottom: 24px; isolation: isolate; }
+.project-stack .project-card { position: sticky; top: min(var(--project-stack-top), calc(100svh - var(--project-card-height, 644px) - 128px)); z-index: var(--project-stack-order); box-shadow: 0 -10px 28px #10283b12; }
+.project-stack .project-card:focus-within { z-index: 4; }
+@media (max-width: 600px) { .project-stack { gap: 32px; } }
+@media (prefers-reduced-motion: reduce) { .project-stack .project-card { position: relative; top: auto; } }
