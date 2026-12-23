@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ProjectCards } from "./ProjectCards";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { faqSchema } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { Icon } from "@/components/ui/Icon";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
@@ -65,7 +66,7 @@ export function StudioHome() {
           <p className="hero-support">Web design, SEO and AI search for dental, orthodontic, orthotic and specialist practices.</p>
           <div className="hero-primary-actions hero-single-action"><div className="actions"><ContactButton channel="clinicCheck" /></div><Link className="text-link" href="/#quote">Get a Quote</Link></div>
           <div className="hero-intro">
-            <p>We build new websites for private practices and redesign existing ones. We’re based in East London and work with clinics across South Africa and abroad.</p>
+            <p>{site.summary} We work with clinics across South Africa and abroad.</p>
             <div className="hero-actions">
               <a className="sf-small-link" href="#how-it-works">See How We Work <Icon name="arrowUpRight" /></a>
             </div>
@@ -99,7 +100,7 @@ export function StudioHome() {
       </Section>
 
       <section className="sf-section service-inclusions" id="health-advertising"><div className="sf-container editorial-split">
-        <div><h2>Written with health advertising rules in mind.</h2><p>Healthcare practices have to be careful about what they say online. We keep the wording factual and easy to check.</p><p>This is careful writing, not legal advice or a compliance certificate. Your practice stays responsible for what it publishes.</p></div>
+        <div><h2>Written with health advertising rules in mind.</h2><p>Healthcare practices have to be careful about what they say online. We keep the wording factual and easy to check.</p><p>This is careful writing, not legal advice or a compliance certificate. Your practice stays responsible for what it publishes.</p><Link className="text-link" href="/guides/hpcsa-website-wording">Read our guide to HPCSA website wording</Link></div>
         <ul className="service-checklist"><li>No “best” claims</li><li>No guarantees</li><li>No promotional offers</li><li>Your practice approves all content before publishing</li></ul>
       </div></section>
 
@@ -115,7 +116,7 @@ export function StudioHome() {
 
       <section className="sf-section" id="meet-mish"><div className="sf-container founder-section">
         <Image src="/images/mihle-mncunzwa.jpeg" alt="Mish, the designer and developer behind Le Fond Studio" width={480} height={720} sizes="(max-width: 700px) 80vw, 360px" />
-        <div><h2>Meet Mish.</h2><p>I’m Mish, the designer and developer behind Le Fond. The person who listens to how your practice works is the same person who builds your website.</p><Link className="text-link" href="/about">More about Mish</Link></div>
+        <div><h2>Meet Mish.</h2><p>I’m Mihle “Mish” Mncunzwa, the designer and developer behind Le Fond. The person who listens to how your practice works is the same person who builds your website.</p><Link className="text-link" href="/about">More about Mish</Link></div>
       </div></section>
 
       <Section id="quote" title="Tell us what you need.">

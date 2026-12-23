@@ -2,14 +2,14 @@ import Link from "next/link";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { founderId, site } from "@/lib/site";
 
 const path = "/guides/why-your-website-is-not-getting-enquiries";
 export const metadata = pageMetadata({ title: "Why Is My Website Not Getting Enquiries? | Le Fond Studio", description: "Website visitors but few enquiries? Check traffic quality, service information, trust, mobile layouts and your forms before deciding what to change.", path });
 export default function EnquiriesGuide() {
   return <>
     <JsonLd data={breadcrumbs([{ name: "Website guides", path: "/guides" }, { name: "Why your website is not getting enquiries", path }])} />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: "Why is my website not getting enquiries?", description: metadata.description, mainEntityOfPage: `${site.url}${path}`, author: { "@type": "Person", name: "Mihle Mncunzwa", url: `${site.url}/about` }, publisher: { "@id": `${site.url}/#organisation` }, image: `${site.url}${site.image.url}` }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: "Why is my website not getting enquiries?", description: metadata.description, mainEntityOfPage: `${site.url}${path}`, author: { "@type": "Person", "@id": founderId, name: "Mihle Mncunzwa", url: `${site.url}/about` }, publisher: { "@id": `${site.url}/#organisation` }, image: `${site.url}${site.image.url}` }} />
     <section className="inner-hero"><div className="wrap"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/guides">Website guides</Link><span aria-hidden="true">/</span><span aria-current="page">Getting more enquiries</span></nav><h1>Why is my website not getting enquiries?</h1><p className="lede">More traffic is not always the answer. First, check who visits, what they find and how easy it is to contact you.</p></div></section>
     <section className="sf-section"><article className="sf-container article-body">
       <h2>1. Check whether people are finding you.</h2><p>A website cannot turn visitors into enquiries if very few people arrive. Use Search Console and any analytics you have to understand visits and search activity. Separate a traffic problem from a website experience problem before choosing the work.</p><p>Look for the pages people find and the searches that bring them there. If your visitors want something you do not offer, changing a button will not fix the mismatch.</p>

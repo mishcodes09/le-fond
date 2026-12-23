@@ -10,9 +10,11 @@ import { site } from "@/lib/site";
 export function ServicePage({ page }) {
   const examples = (page.projects || [page.project]).map(getProject).filter(Boolean);
   const mainAction = page.clinic ? "clinicCheck" : "audit";
+  // Only list the places named in the page's visible audience line.
+  const areaServed = [["South Africa", "South Africa"], ["UK", "United Kingdom"], ["US ", "United States"], ["EU", "European Union"]].filter(([text]) => page.audience.replace("Eastern Cape, South Africa.", "").includes(text)).map(([, name]) => name);
   return <>
     <JsonLd data={breadcrumbs([{ name: page.label, path: `/${page.slug}` }])} />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "@id": `${site.url}/${page.slug}#service`, name: page.label, description: page.description, url: `${site.url}/${page.slug}`, provider: { "@id": `${site.url}/#organisation` }, areaServed: ["South Africa", "United Kingdom", "United States", "Europe"] }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", "@id": `${site.url}/${page.slug}#service`, name: page.label, description: page.intro, url: `${site.url}/${page.slug}`, provider: { "@id": `${site.url}/#organisation` }, ...(areaServed.length > 0 && { areaServed }) }} />
     <JsonLd data={faqSchema(page.faqs)} />
     <section className="inner-hero service-hero"><div className="wrap">
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{page.label}</span></nav>
@@ -30,6 +32,6 @@ export function ServicePage({ page }) {
     <section className="sf-section"><div className="sf-container editorial-split"><h2>Questions about {page.label.toLowerCase()}.</h2><div className="faq">{page.faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
     <section className="sf-container sf-last"><div className="sf-callout"><h2>Find out what your website could do better.</h2><p>{page.clinic ? "Ten questions, about 15 minutes. See your website the way a new patient does." : "Get clear feedback on your pages, mobile experience and enquiry routes."}</p><div className="actions"><ContactButton channel={mainAction} /><a className="button secondary" href="#quote">Get a Quote</a></div></div></section>
     <section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>Tell us about your website.</h2><p>Share what needs to change. We’ll reply within 24 hours and agree the work before quoting.</p><Link className="text-link" href="/pricing">What affects the price?</Link></div><EnquiryForm /></div></section>
-    <section className="sf-section"><div className="sf-container"><h2>Related website&nbsp;services.</h2><div className="related-links">{page.related.map(slug => { const related = getService(slug); return <Link key={slug} href={`/${slug}`}>{related.label}</Link>; })}<Link href="/guides/why-your-website-is-not-getting-enquiries">Why is my website not getting enquiries?</Link></div></div></section>
+    <section className="sf-section"><div className="sf-container"><h2>Related website&nbsp;services.</h2><div className="related-links">{page.related.map(slug => { const related = getService(slug); return <Link key={slug} href={`/${slug}`}>{related.label}</Link>; })}{page.clinic && <Link href="/guides/hpcsa-website-wording">HPCSA website wording guide</Link>}<Link href="/guides/why-your-website-is-not-getting-enquiries">Why is my website not getting enquiries?</Link></div></div></section>
   </>;
 }

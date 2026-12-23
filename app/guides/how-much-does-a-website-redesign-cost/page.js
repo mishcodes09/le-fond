@@ -3,14 +3,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import { budgetOptions } from "@/lib/enquiries";
-import { site } from "@/lib/site";
+import { founderId, site } from "@/lib/site";
 
 const path = "/guides/how-much-does-a-website-redesign-cost";
 export const metadata = pageMetadata({ title: "How Much Does a Website Redesign Cost? | Le Fond Studio", description: "Understand website redesign costs and budget ranges in ZAR, USD and GBP. Learn what affects a quote and how to plan your pages, content and features.", path });
 export default function RedesignCostGuide() {
   return <>
     <JsonLd data={breadcrumbs([{ name: "Website guides", path: "/guides" }, { name: "Website redesign cost", path }])} />
-    <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: "How much does a website redesign cost?", description: metadata.description, mainEntityOfPage: `${site.url}${path}`, author: { "@type": "Person", name: "Mihle Mncunzwa", url: `${site.url}/about` }, publisher: { "@id": `${site.url}/#organisation` }, image: `${site.url}${site.image.url}` }} />
+    <JsonLd data={{ "@context": "https://schema.org", "@type": "Article", headline: "How much does a website redesign cost?", description: metadata.description, mainEntityOfPage: `${site.url}${path}`, author: { "@type": "Person", "@id": founderId, name: "Mihle Mncunzwa", url: `${site.url}/about` }, publisher: { "@id": `${site.url}/#organisation` }, image: `${site.url}${site.image.url}` }} />
     <section className="inner-hero"><div className="wrap"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/guides">Website guides</Link><span aria-hidden="true">/</span><span aria-current="page">Website redesign cost</span></nav><h1>How much does a website redesign cost?</h1><p className="lede">Start with what needs to change. Your pages, content and features shape the work and the quote.</p></div></section>
     <section className="sf-section"><article className="sf-container article-body">
       <p>A website redesign can mean refreshing a few pages or rebuilding the whole site. Those jobs need different amounts of work. A useful budget starts with the problem you want to solve.</p>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
+import { site } from "@/lib/site";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 function Top() { return null; }
@@ -15,6 +16,7 @@ export function AboutPage() {
           <p className="lede">
             Website design and improvements for private practices, built around your patients.
           </p>
+          <p className="service-audience">{site.summary}</p>
           <div className="actions">
             <ContactButton />
             <a href="/#how-it-works" className="text-link">
@@ -25,7 +27,7 @@ export function AboutPage() {
       </section>
       <section className="sf-section"><div className="sf-container founder-section">
         <Image src="/images/mihle-mncunzwa.jpeg" alt="Mihle Mncunzwa, founder of Le Fond Studio" width={480} height={720} sizes="(max-width: 700px) 80vw, 360px" />
-        <div><h2>Meet Mihle “Mish” Mncunzwa.</h2><p>I’m the designer and developer behind Le Fond Studio. My work brings together website design, development and clearer content.</p><p>Based in South Africa, I help dental, orthodontic, orthotic and specialist practices make their websites easier to understand and use. We can work remotely on a new site or improvements to an existing one.</p><Link className="text-link" href="/work">Explore my website projects</Link></div>
+        <div><h2>Meet Mihle “Mish” Mncunzwa.</h2><p>I’m the founder of Le Fond Studio, and its designer and developer. My work brings together website design, development and clearer content.</p><p>Based in East London, Eastern Cape, South Africa, I help dental, orthodontic, orthotic and specialist practices make their websites easier to understand and use. We can work remotely on a new site or improvements to an existing one.</p><Link className="text-link" href="/work">Explore my website projects</Link></div>
       </div></section>
       <section className="section">
         <div className="wrap">
@@ -72,7 +74,7 @@ export function AboutPage() {
   );
 }
 export function ContactPage() {
-  return <><section className="inner-hero contact-hero"><div className="wrap"><h1>Let’s talk about your project.</h1><p className="lede">Tell us what you need. We’ll explain the work and send you a quote.</p></div></section><section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>Start with your website.</h2><p>Share your project, budget and timeline.</p><div className="actions"><ContactButton label="Book a Discovery Call" /><ContactButton channel="whatsapp" secondary /></div><p>South Africa · Working internationally</p></div><EnquiryForm /></div></section></>;
+  return <><section className="inner-hero contact-hero"><div className="wrap"><h1>Let’s talk about your project.</h1><p className="lede">Tell us what you need. We’ll explain the work and send you a quote.</p></div></section><section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>Start with your website.</h2><p>Share your project, budget and timeline.</p><div className="actions"><ContactButton label="Book a Discovery Call" /><ContactButton channel="whatsapp" secondary /></div><p>{site.location}</p><p>Working internationally</p></div><EnquiryForm /></div></section></>;
 }
 export function LegalPage({ type }) {
   const privacy = type === "privacy";

@@ -1,4 +1,4 @@
-import { isPublicSite, site, socialMetadata } from "@/lib/site";
+import { founderId, isPublicSite, site, socialMetadata } from "@/lib/site";
 import { Inter, DM_Mono } from "next/font/google";
 import "./globals.css";
 import "./studio.css";
@@ -47,7 +47,8 @@ export default function RootLayout({ children }) {
         <Navbar />
         <JsonLd data={{
           "@context": "https://schema.org", "@graph": [
-            { "@type": "Organization", "@id": `${site.url}/#organisation`, name: site.name, legalName: "Fond Labs PTY LTD", url: site.url, logo: `${site.url}/images/logo.png`, email: "contact@lefondstudio.co.za", location: { "@type": "Place", name: "East London, South Africa" }, founder: { "@type": "Person", name: "Mihle Mncunzwa", url: `${site.url}/about` }, areaServed: ["South Africa", "United Kingdom", "United States", "Europe"] },
+            { "@type": "Organization", "@id": `${site.url}/#organisation`, name: site.name, legalName: "Fond Labs PTY LTD", url: site.url, logo: `${site.url}/images/logo.png`, description: site.summary, email: "contact@lefondstudio.co.za", address: { "@type": "PostalAddress", addressLocality: "East London", addressRegion: "Eastern Cape", addressCountry: "ZA" }, founder: { "@id": founderId } },
+            { "@type": "Person", "@id": founderId, name: "Mihle Mncunzwa", alternateName: "Mish", jobTitle: "Founder, designer and developer", image: `${site.url}/images/mihle-mncunzwa.jpeg`, url: `${site.url}/about`, worksFor: { "@id": `${site.url}/#organisation` } },
             { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, publisher: { "@id": `${site.url}/#organisation` }, inLanguage: "en" },
           ],
         }} />
