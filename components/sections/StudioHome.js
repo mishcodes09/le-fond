@@ -30,7 +30,7 @@ const faqs = [
   ["Do I need a new website?", "Not always. We review your current site first. Some problems need small changes; others need a redesign."],
   ["Can you help us get more enquiries?", "We make your treatments clear and help patients contact you. Enquiries also depend on how many people visit and what your practice offers."],
   ["How long does a project take?", "A focused landing page can take around 10 business days. Larger projects depend on the work and content needed. We agree the timeline upfront."],
-  ["How do we get started?", "Start with the free clinic website check. If you’d like us to review your site for you, request a free audit. For a new website, request a quote."],
+  ["How do we get started?", "Start with the free clinic checklist. If you’d like us to review your site for you, request a free audit. For a new website, request a quote."],
 ];
 const process = [
   ["Discover", "Tell us how your practice works and what you need."],

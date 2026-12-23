@@ -12,7 +12,7 @@ export function ContactButton({
     email: "Email",
     quote: "Get a Quote",
     audit: "Get a Free Website Audit",
-    clinicCheck: "Get a free clinic website\u00a0check",
+    clinicCheck: "Get the free clinic\u00a0checklist",
   };
   const destinations = {
     booking: contact.bookingUrl,

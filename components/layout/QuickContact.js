@@ -50,7 +50,7 @@ export function QuickContact() {
       >
         <Link href={mainUrl}>
           <Icon name="grid" />
-          <span>{trades ? "Free Website Audit" : "Free clinic check"}</span>
+          <span>{trades ? "Free Website Audit" : "Free clinic checklist"}</span>
         </Link>
         <Link href="/" aria-label="Le Fond home" className="quick-brand">
           <span>LE FOND</span>
@@ -95,7 +95,7 @@ export function QuickContact() {
             <p>Choose how you’d like to talk to Le Fond.</p>
           </header>
           <div className="quick-options">
-            <Link href={mainUrl} onClick={close}><Icon name="grid" /><span><strong>{trades ? "Get a Free Website Audit" : "Get a free clinic website check"}</strong><small>{trades ? "Find what could work better on your site" : "Ten questions, about 15 minutes"}</small></span><Icon name="arrowUpRight" /></Link>
+            <Link href={mainUrl} onClick={close}><Icon name="grid" /><span><strong>{trades ? "Get a Free Website Audit" : "Get the free clinic checklist"}</strong><small>{trades ? "Find what could work better on your site" : "Ten questions, about 15 minutes"}</small></span><Icon name="arrowUpRight" /></Link>
             <a className="quick-book" href={contact.bookingUrl}>
               <Icon name="calendar" />
               <span>
