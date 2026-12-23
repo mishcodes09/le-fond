@@ -15,7 +15,7 @@ const links = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
-  const mainAction = isTradesPath(path) ? { channel: "audit" } : { channel: "clinicCheck", label: "Free clinic website check" };
+  const mainAction = isTradesPath(path) ? { channel: "audit" } : { channel: "clinicCheck", label: "Free clinic checklist" };
   const trigger = useRef(null);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
