@@ -723,3 +723,17 @@ h1, h2, h3, h4 { font-weight: 500; }
 .project-stack .project-card:focus-within { z-index: 4; }
 @media (max-width: 600px) { .project-stack { gap: 32px; } }
 @media (prefers-reduced-motion: reduce) { .project-stack .project-card { position: relative; top: auto; } }
+
+/* Clinic pages: hero action, consent checkbox and the clinic website check. */
+.sf-hero h1, .inner-hero h1, .sf-container h2, .sf-container h3 { text-wrap: balance; }
+main p, main li { text-wrap: pretty; }
+.hero-single-action { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hero-single-action .text-link { font-size: var(--type-body); color: var(--ink); border-color: var(--ink); }
+.quote-form .enquiry-check { flex-direction: row; align-items: flex-start; gap: 12px; }
+.quote-form .enquiry-check input { width: 24px; height: 24px; flex-shrink: 0; margin: 0; padding: 0; accent-color: var(--ink); }
+.quote-form .enquiry-check > span { color: var(--ink); font-size: var(--type-body); }
+.quote-form :focus-visible, .quote-review :focus-visible, .hero-single-action :focus-visible { outline-color: var(--ink); outline-offset: 3px; }
+.clinic-check-audit { margin-top: 32px; text-align: center; font-size: var(--type-lead); line-height: 1.5; }
+.clinic-check-audit a { text-decoration: underline; text-underline-offset: 3px; }
+.section-note { margin-top: 28px; font-size: var(--type-body); line-height: 1.6; }
+@media (max-width: 600px) { .hero-primary-actions.hero-single-action .actions { grid-template-columns: minmax(0, 1fr); width: 100%; } }

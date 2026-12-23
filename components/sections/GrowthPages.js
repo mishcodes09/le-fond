@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 function Top() { return null; }
-function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s make your website work better.</h2><p>Tell us what your business needs.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
+function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s make your website work better.</h2><p>Tell us what your practice needs.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
 export function AboutPage() {
   return (
     <>
@@ -13,7 +13,7 @@ export function AboutPage() {
           <p className="kicker">About Le Fond</p>
           <h1>Small by design. <span className="muted">Serious about what we build.</span></h1>
           <p className="lede">
-            Website design and digital experience improvements built around your customers.
+            Website design and improvements for private practices, built around your patients.
           </p>
           <div className="actions">
             <ContactButton />
@@ -25,7 +25,7 @@ export function AboutPage() {
       </section>
       <section className="sf-section"><div className="sf-container founder-section">
         <Image src="/images/mihle-mncunzwa.jpeg" alt="Mihle Mncunzwa, founder of Le Fond Studio" width={480} height={720} sizes="(max-width: 700px) 80vw, 360px" />
-        <div><h2>Meet Mihle Mncunzwa.</h2><p>I’m the designer and developer behind Le Fond Studio. My work brings together website design, development and clearer content.</p><p>Based in South Africa, I help businesses make their websites easier to understand and use. We can work remotely on a new site or improvements to an existing one.</p><Link className="text-link" href="/work">Explore my website projects</Link></div>
+        <div><h2>Meet Mihle “Mish” Mncunzwa.</h2><p>I’m the designer and developer behind Le Fond Studio. My work brings together website design, development and clearer content.</p><p>Based in South Africa, I help dental, orthodontic, orthotic and specialist practices make their websites easier to understand and use. We can work remotely on a new site or improvements to an existing one.</p><Link className="text-link" href="/work">Explore my website projects</Link></div>
       </div></section>
       <section className="section">
         <div className="wrap">
@@ -33,19 +33,19 @@ export function AboutPage() {
           <h2 className="headline">
             Clear steps.
             <br />
-            <span className="muted">Built around your business.</span>
+            <span className="muted">Built around your&nbsp;practice.</span>
           </h2>
           <div className="about-principles">
             {[
               [
                 "01",
-                "Understand your business",
-                "Learn what your customers need from your website.",
+                "Understand your\u00a0practice",
+                "Learn what your patients need from your website.",
               ],
               [
                 "02",
                 "Design around people",
-                "Help people find information and get in touch.",
+                "Help patients find information and get in touch.",
               ],
               [
                 "03",
@@ -82,7 +82,7 @@ export function LegalPage({ type }) {
       <p className="lede">{privacy ? "How we handle your details when you visit or contact us." : "What to expect when you use our website or request our services."}</p>
     </div></section>
     <section className="section"><div className="wrap prose legal-copy">
-      <p>Last updated: 20 December 2026.</p>
+      <p>Last updated: {privacy ? "23" : "20"} December 2026.</p>
       <h2>Who we are</h2>
       <p>Le Fond Studio is operated by Fond Labs PTY LTD, South Africa. Our business address is 3 Inglenook Place. You can contact us at <a href="mailto:contact@lefondstudio.co.za">contact@lefondstudio.co.za</a>.</p>
       {privacy ? <>
@@ -90,17 +90,21 @@ export function LegalPage({ type }) {
         <ul>
           <li>Quote requests: your name, email, project type, goals, budget and timing. Your website and phone number are optional.</li>
           <li>Free audit requests: your website, main concern and email address.</li>
+          <li>Clinic website check: your name and email address.</li>
+          <li>Website tips: your name, email address and a record that you asked for them. We only collect this if you tick the box on the clinic website check form.</li>
           <li>Messages and bookings: the details you choose to share through email, WhatsApp or Cal.com.</li>
           <li>Technical information: our hosting and form providers may process your IP address, browser details and request time to deliver the site and prevent abuse.</li>
         </ul>
         <p>Required fields help us understand and reply to your request. You can choose not to provide them, but the form cannot be sent without them. Please do not include passwords, payment details or sensitive customer information.</p>
         <h2>How we use your details</h2>
-        <p>We use your information to review your request, prepare an audit or quote, reply to you and manage any agreed work. We also use relevant technical information to keep the website secure. Sending a request does not subscribe you to marketing emails.</p>
+        <p>We use your information to review your request, give you the clinic website check, prepare an audit or quote, reply to you and manage any agreed work. We also use relevant technical information to keep the website secure. Sending a request does not subscribe you to marketing emails.</p>
+        <p>We send occasional website tips for clinics only if you tick the optional box. The box starts unticked, and you can get the clinic website check without it. We record this choice separately from your request. You can unsubscribe at any time by replying to an email or writing to <a href="mailto:contact@lefondstudio.co.za">contact@lefondstudio.co.za</a>.</p>
         <h2>Who processes your information</h2>
         <p>Web3Forms processes form submissions and sends them to our business email. Vercel hosts this website. Our email provider handles email replies. If you choose WhatsApp or Cal.com, those services process the information you share with them under their own policies.</p>
         <p>These providers may process information outside South Africa. Web3Forms operates from India and uses international infrastructure. Its <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> explains its processing and safeguards. We do not sell enquiry details.</p>
         <h2>How long we keep enquiries</h2>
         <p>For enquiries that do not become projects, we keep your details for up to six months after our last contact. Records linked to an agreed project, a legal requirement or an unresolved dispute may need to be kept longer. You can ask us about deletion at any time.</p>
+        <p>Clinic website check details are kept for up to six months after our last contact. If you asked for website tips, we keep those details until you unsubscribe.</p>
         <p>Web3Forms records are set to expire after 90 days; automatic deletion may take a few more days. Enquiry emails are kept for up to six months after our last contact. A dashboard history limit is not a deletion period.</p>
         <h2>Browser storage</h2>
         <p>This website does not use advertising pixels or add analytics scripts. It may remember your theme choice on your device. A currency-preference cookie (lf_currency) lasts for 30 days. We use a country code supplied by our host to suggest a currency on your first visit. You can change it in the quote form. Other unsent form answers stay in the open page and are not saved by the website when you leave or refresh it. Hosting and security providers may use necessary technical storage.</p>
