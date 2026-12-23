@@ -30,6 +30,21 @@ the visitor's answers. No requests are stored in temporary files on Vercel.
 The content security policy allows connections to api.web3forms.com.
 No paid-only autoresponder, webhook, file upload or Sheets integration is used.
 
+## Clinic website check and newsletter opt-ins
+
+The /clinic-check form sends a name and email with the subject "Le Fond: clinic
+website check request". Its download button opens
+/downloads/clinic-website-check.pdf. Add that file at
+public/downloads/clinic-website-check.pdf before release.
+
+If the visitor ticks the newsletter box, a second, separate entry is sent with
+the subject "Le Fond: newsletter opt-in" and the consent wording they agreed to.
+Without a tick, no newsletter entry exists. Only add people with an opt-in entry
+to a mailing list. Set NEXT_PUBLIC_WEB3FORMS_NEWSLETTER_ACCESS_KEY to keep these
+entries in their own Web3Forms form. An opt-in uses two monthly submissions.
+Provider records expire, so copy opt-ins to your mailing tool and remove people
+when they unsubscribe.
+
 ## Confirmed business details
 
 Fond Labs PTY LTD operates Le Fond Studio at 3 Inglenook Place, South Africa.

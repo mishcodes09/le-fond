@@ -12,6 +12,7 @@ export function ContactButton({
     email: "Email",
     quote: "Get a Quote",
     audit: "Get a Free Website Audit",
+    clinicCheck: "Get a free clinic website\u00a0check",
   };
   const destinations = {
     booking: contact.bookingUrl,
@@ -19,6 +20,7 @@ export function ContactButton({
     email: `mailto:${contact.email}`,
     quote: "/#quote",
     audit: contact.auditUrl,
+    clinicCheck: contact.clinicCheckUrl,
   };
   return (
     <a

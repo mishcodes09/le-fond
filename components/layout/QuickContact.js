@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
-import { contact } from "@/lib/contact";
+import { contact, isTradesPath } from "@/lib/contact";
 
 export function QuickContact() {
   const [visible, setVisible] = useState(false);
@@ -11,9 +11,11 @@ export function QuickContact() {
   const panel = useRef(null);
   const trigger = useRef(null);
   const path = usePathname();
+  const trades = isTradesPath(path);
+  const mainUrl = trades ? contact.auditUrl : contact.clinicCheckUrl;
   useEffect(() => {
     const update = () => {
-      const viewingQuote = ["quote", "audit"].some(id => {
+      const viewingQuote = ["quote", "audit", "clinic-check"].some(id => {
         const bounds = document.getElementById(id)?.getBoundingClientRect();
         return bounds && bounds.top < window.innerHeight && bounds.bottom > 0;
       });
@@ -46,9 +48,9 @@ export function QuickContact() {
         inert={!visible ? "" : undefined}
         aria-hidden={!visible}
       >
-        <Link href={contact.auditUrl}>
+        <Link href={mainUrl}>
           <Icon name="grid" />
-          <span>Free Website Audit</span>
+          <span>{trades ? "Free Website Audit" : "Free clinic check"}</span>
         </Link>
         <Link href="/" aria-label="Le Fond home" className="quick-brand">
           <span>LE FOND</span>
@@ -93,7 +95,7 @@ export function QuickContact() {
             <p>Choose how you’d like to talk to Le Fond.</p>
           </header>
           <div className="quick-options">
-            <Link href={contact.auditUrl} onClick={close}><Icon name="grid" /><span><strong>Get a Free Website Audit</strong><small>Find what could work better on your site</small></span><Icon name="arrowUpRight" /></Link>
+            <Link href={mainUrl} onClick={close}><Icon name="grid" /><span><strong>{trades ? "Get a Free Website Audit" : "Get a free clinic website check"}</strong><small>{trades ? "Find what could work better on your site" : "Ten questions, about 15 minutes"}</small></span><Icon name="arrowUpRight" /></Link>
             <a className="quick-book" href={contact.bookingUrl}>
               <Icon name="calendar" />
               <span>
