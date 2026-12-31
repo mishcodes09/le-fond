@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
-import { contact, isTradesPath } from "@/lib/contact";
+import { contact, isClinicPath } from "@/lib/contact";
 
 export function QuickContact() {
   const [visible, setVisible] = useState(false);
@@ -11,8 +11,8 @@ export function QuickContact() {
   const panel = useRef(null);
   const trigger = useRef(null);
   const path = usePathname();
-  const trades = isTradesPath(path);
-  const mainUrl = trades ? contact.auditUrl : contact.clinicCheckUrl;
+  const clinic = isClinicPath(path);
+  const mainUrl = clinic ? contact.clinicCheckUrl : contact.auditUrl;
   useEffect(() => {
     const update = () => {
       const viewingQuote = ["quote", "audit", "clinic-check"].some(id => {
@@ -50,7 +50,7 @@ export function QuickContact() {
       >
         <Link href={mainUrl}>
           <Icon name="grid" />
-          <span>{trades ? "Free Website Audit" : "Free clinic checklist"}</span>
+          <span>{clinic ? "Free clinic checklist" : "Free Website Audit"}</span>
         </Link>
         <Link href="/" aria-label="Le Fond home" className="quick-brand">
           <span>LE FOND</span>
@@ -95,7 +95,7 @@ export function QuickContact() {
             <p>Choose how you’d like to talk to Le Fond.</p>
           </header>
           <div className="quick-options">
-            <Link href={mainUrl} onClick={close}><Icon name="grid" /><span><strong>{trades ? "Get a Free Website Audit" : "Get the free clinic checklist"}</strong><small>{trades ? "Find what could work better on your site" : "Ten questions, about 15 minutes"}</small></span><Icon name="arrowUpRight" /></Link>
+            <Link href={mainUrl} onClick={close}><Icon name="grid" /><span><strong>{clinic ? "Get the free clinic checklist" : "Get a Free Website Audit"}</strong><small>{clinic ? "Ten questions, about 15 minutes" : "Find what could work better on your site"}</small></span><Icon name="arrowUpRight" /></Link>
             <a className="quick-book" href={contact.bookingUrl}>
               <Icon name="calendar" />
               <span>

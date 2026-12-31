@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ContactButton } from "@/components/ui/ContactButton";
-import { isTradesPath } from "@/lib/contact";
+import { isClinicPath } from "@/lib/contact";
 const links = [
   ["Services", "/#services"],
   ["Projects", "/work"],
@@ -15,7 +15,7 @@ const links = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
-  const mainAction = isTradesPath(path) ? { channel: "audit" } : { channel: "clinicCheck", label: "Free clinic checklist" };
+  const mainAction = isClinicPath(path) ? { channel: "clinicCheck", label: "Free clinic checklist" } : { channel: "audit", label: "Free website audit" };
   const trigger = useRef(null);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {

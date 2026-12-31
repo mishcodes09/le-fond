@@ -7,7 +7,7 @@ const faqs = [
   ["Do I need to give you a password?", "No. The free review uses the public website address you provide. Please do not send passwords or private customer information."],
   ["Does the audit include website changes?", "No. We send feedback about what could improve. Any design or development work is quoted separately, and there is no obligation to go ahead."],
 ];
-export const metadata = pageMetadata({ title: "Free Website Audit | Clear Feedback from Le Fond Studio", description: "Get a free website audit for your practice or trade business. We review clarity, mobile browsing, enquiry routes and basic search foundations, then email you.", path: "/audit" });
+export const metadata = pageMetadata({ title: "Free Website Audit | Clear Feedback from Le Fond Studio", description: "Get a free website audit for your business. We review clarity, mobile browsing, enquiry routes and basic search foundations, then email you.", path: "/audit" });
 export default function AuditPage() {
   return <>
     <JsonLd data={breadcrumbs([{ name: "Free website audit", path: "/audit" }])} /><JsonLd data={faqSchema(faqs)} />

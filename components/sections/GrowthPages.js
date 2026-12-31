@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 function Top() { return null; }
-function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s make your website work better.</h2><p>Tell us what your practice needs.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
+function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s make your website work better.</h2><p>Tell us what your business needs.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
 export function AboutPage() {
   return (
     <>
@@ -13,7 +13,7 @@ export function AboutPage() {
           <p className="kicker">About Le Fond</p>
           <h1>Small by design. <span className="muted">Serious about what we build.</span></h1>
           <p className="lede">
-            Website design and improvements for private practices, built around your patients.
+            Website design and improvements for service businesses, built around your customers.
           </p>
           <div className="actions">
             <ContactButton />
@@ -25,7 +25,7 @@ export function AboutPage() {
       </section>
       <section className="sf-section"><div className="sf-container founder-section">
         <Image src="/images/mihle-mncunzwa.jpeg" alt="Mihle Mncunzwa, founder of Le Fond Studio" width={480} height={720} sizes="(max-width: 700px) 80vw, 360px" />
-        <div><h2>Meet Mihle “Mish” Mncunzwa.</h2><p>I’m the designer and developer behind Le Fond Studio. My work brings together website design, development and clearer content.</p><p>Based in South Africa, I help dental, orthodontic, orthotic and specialist practices make their websites easier to understand and use. We can work remotely on a new site or improvements to an existing one.</p><Link className="text-link" href="/work">Explore my website projects</Link></div>
+        <div><h2>Meet Mihle “Mish” Mncunzwa.</h2><p>I’m the designer and developer behind Le Fond Studio. My work brings together website design, development and clearer content.</p><p>Based in South Africa, I help clinics, trades and local service businesses make their websites easier to understand and use. We can work remotely on a new site or improvements to an existing one.</p><Link className="text-link" href="/work">Explore my website projects</Link></div>
       </div></section>
       <section className="section">
         <div className="wrap">
@@ -33,19 +33,19 @@ export function AboutPage() {
           <h2 className="headline">
             Clear steps.
             <br />
-            <span className="muted">Built around your&nbsp;practice.</span>
+            <span className="muted">Built around your&nbsp;business.</span>
           </h2>
           <div className="about-principles">
             {[
               [
                 "01",
-                "Understand your\u00a0practice",
-                "Learn what your patients need from your website.",
+                "Understand your\u00a0business",
+                "Learn what your customers need from your website.",
               ],
               [
                 "02",
                 "Design around people",
-                "Help patients find information and get in touch.",
+                "Help customers find information and get in touch.",
               ],
               [
                 "03",
