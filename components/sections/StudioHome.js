@@ -79,12 +79,6 @@ export function StudioHome() {
             <p className="hero-support">New websites and redesigns for clinics, trades and local service businesses.</p>
             <div className="hero-primary-actions"><div className="actions"><ContactButton channel="audit" /><Link className="button hero-quote" href="/#quote">Get a Quote</Link></div></div>
           </div>
-          <div className="hero-intro">
-            <p>Your website should show what you do and how to reach you. We’re based in East London, South Africa, and work with businesses here and abroad.</p>
-            <div className="hero-actions">
-              <a className="sf-small-link" href="#how-it-works">See How We Work <Icon name="arrowUpRight" /></a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -96,6 +90,13 @@ export function StudioHome() {
       <Section id="industries" title="Who we help.">
         <div className="sf-industry-pills">{industries.map(([name, href]) => <Link key={name} href={href}>{name}<Icon name="arrowUpRight" /></Link>)}</div>
       </Section>
+
+      <section className="sf-about" id="about-le-fond"><div className="hero-intro">
+        <p>Your website should show what you do and how to reach you. We’re based in East London, South Africa, and work with businesses here and abroad.</p>
+        <div className="hero-actions">
+          <a className="sf-small-link" href="#how-it-works">See How We Work <Icon name="arrowUpRight" /></a>
+        </div>
+      </div></section>
 
       <Section id="services" title="A clear website. An easier next step.">
         <ServiceStack services={services} />

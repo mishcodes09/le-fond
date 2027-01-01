@@ -764,13 +764,13 @@ body:has(.sf-hero-glass) .site-header { background: transparent; }
 .sf-hero-glass .hero-primary-actions { padding-bottom: 0; }
 .sf-hero-glass .hero-primary-actions .hero-quote, .sf-hero-glass .hero-primary-actions .hero-quote:hover { padding-inline: 28px; background: var(--bg); border-color: var(--bg); color: var(--ink); }
 .sf-hero-glass .hero-primary-actions :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.sf-hero-glass .hero-intro { position: relative; margin-top: -48px; }
+.sf-hero-glass + .sf-section { position: relative; z-index: 1; margin-top: -48px; padding-top: 88px; border-radius: 48px 48px 0 0; background: var(--surface); }
 @media (max-width: 600px) {
   .sf-hero.sf-hero-text-only.sf-hero-glass { --header-height: 74px; padding: 0; }
   .hero-stage { min-height: min(780px, 100svh); padding: calc(var(--header-height) + 40px) 0 76px; }
   .sf-hero-glass .hero-support { margin-bottom: 28px; }
   .sf-hero-glass .hero-primary-actions .actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .sf-hero-glass .hero-primary-actions .button { justify-content: center; }
-  .sf-hero-glass .hero-intro { margin-top: -28px; }
+  .sf-hero-glass + .sf-section { margin-top: -28px; padding-top: 52px; border-radius: 28px 28px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .fluted-glass canvas { transition: none; } }
