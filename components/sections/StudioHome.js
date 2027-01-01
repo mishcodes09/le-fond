@@ -13,7 +13,7 @@ const services = [
   {
     name: "Attract", title: "Help customers find you.",
     description: "Make your business easy to find and\u00a0understand.",
-    items: ["Clear website structure", "Landing pages", "Search-friendly setup", "Clear service pages"],
+    items: ["Clear website structure", "Landing pages", "SEO and AI search setup", "Clear service pages"],
   },
   {
     name: "Convert", title: "Help customers get in touch.",
@@ -100,7 +100,7 @@ export function StudioHome() {
 
       <section className="sf-section" id="meet-mish"><div className="sf-container founder-section">
         <Image src="/images/mihle-mncunzwa.jpeg" alt="Mish, the designer and developer behind Le Fond Studio" width={480} height={720} sizes="(max-width: 700px) 80vw, 360px" />
-        <div><h2>Meet Mish.</h2><p>I’m Mish, the designer and developer behind Le Fond. The person who listens to how your business works is the same person who builds your website.</p><Link className="text-link" href="/about">More about Mish</Link></div>
+        <div><h2>Meet Mish.</h2><p>I’m Mish, the designer and developer behind Le Fond. The person who listens to how your business works is the same person who builds your website.</p><p>I’m based in East London, South Africa, and work with businesses here and abroad.</p><Link className="text-link" href="/about">More about Mish</Link></div>
       </div></section>
 
       <Section id="quote" title="Tell us what you need.">
