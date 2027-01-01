@@ -770,3 +770,11 @@ body:has(.sf-hero-glass) .site-header { background: transparent; }
   .sf-hero-glass + .sf-section { margin-top: -28px; padding-top: 52px; border-radius: 28px 28px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) { .fluted-glass canvas { transition: none; } }
+
+/* Quotes start on WhatsApp. The previous form is kept on the archive-quote-form branch. */
+.quote-whatsapp { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.quote-whatsapp h2 { max-width: 900px; margin: 0; font-size: var(--type-section); line-height: 1.02; letter-spacing: -.065em; }
+.quote-whatsapp p { max-width: 620px; margin: 0; font-size: var(--type-lead); line-height: 1.5; color: var(--ink); }
+.quote-whatsapp .actions { margin: 0; flex-wrap: wrap; }
+.quote-whatsapp .button { min-height: 60px; font-size: var(--type-body); }
+@media (max-width: 600px) { .quote-whatsapp { align-items: stretch; } .quote-whatsapp .button { justify-content: space-between; } .quote-whatsapp .text-link { align-self: flex-start; } }

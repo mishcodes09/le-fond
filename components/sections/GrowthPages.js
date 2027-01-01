@@ -2,9 +2,8 @@ import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
 import { ContactButton } from "@/components/ui/ContactButton";
-import { EnquiryForm } from "@/components/ui/EnquiryForm";
 function Top() { return null; }
-function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s make your website work better.</h2><p>Tell us what your business needs.</p><div className="actions"><Link className="button" href="/#quote">Get a Quote</Link><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
+function ContactSection() { return <section className="sf-section"><div className="sf-container"><div className="sf-callout"><h2>Let’s make your website work better.</h2><p>Tell us what your business needs.</p><div className="actions"><ContactButton channel="quote" /><ContactButton label="Book a Discovery Call" /></div></div></div></section>; }
 export function AboutPage() {
   return (
     <>
@@ -72,7 +71,7 @@ export function AboutPage() {
   );
 }
 export function ContactPage() {
-  return <><section className="inner-hero contact-hero"><div className="wrap"><h1>Let’s talk about your project.</h1><p className="lede">Tell us what you need. We’ll explain the work and send you a quote.</p></div></section><section className="sf-section" id="quote"><div className="sf-container quote-layout"><div className="quote-context"><h2>Start with your website.</h2><p>Share your project, budget and timeline.</p><div className="actions"><ContactButton label="Book a Discovery Call" /><ContactButton channel="whatsapp" secondary /></div><p>South Africa · Working internationally</p></div><EnquiryForm /></div></section></>;
+  return <><section className="inner-hero contact-hero"><div className="wrap"><h1>Let’s talk about your project.</h1><p className="lede">Tell us what you need. We’ll explain the work and send you a quote.</p></div></section><section className="sf-section" id="quote"><div className="sf-container quote-whatsapp"><h2>Start with a WhatsApp.</h2><p>Tell us about your business and what you need. We’ll reply within 24 hours.</p><div className="actions"><ContactButton channel="quote" /><ContactButton label="Book a Discovery Call" secondary /></div><p>South Africa · Working internationally</p></div></section></>;
 }
 export function LegalPage({ type }) {
   const privacy = type === "privacy";
@@ -82,13 +81,13 @@ export function LegalPage({ type }) {
       <p className="lede">{privacy ? "How we handle your details when you visit or contact us." : "What to expect when you use our website or request our services."}</p>
     </div></section>
     <section className="section"><div className="wrap prose legal-copy">
-      <p>Last updated: {privacy ? "23" : "20"} December 2026.</p>
+      <p>Last updated: {privacy ? "1 January 2027" : "20 December 2026"}.</p>
       <h2>Who we are</h2>
       <p>Le Fond Studio is operated by Fond Labs PTY LTD, South Africa. Our business address is 3 Inglenook Place. You can contact us at <a href="mailto:contact@lefondstudio.co.za">contact@lefondstudio.co.za</a>.</p>
       {privacy ? <>
         <h2>What we collect</h2>
         <ul>
-          <li>Quote requests: your name, email, project type, goals, budget and timing. Your website and phone number are optional.</li>
+          <li>Quote requests: we take these on WhatsApp. We see your number, your profile name and the details you choose to share. If you used our earlier quote form, we also hold the details you entered.</li>
           <li>Free audit requests: your website, main concern and email address.</li>
           <li>Clinic website check: your name and email address.</li>
           <li>Website tips: your name, email address and a record that you asked for them. We only collect this if you tick the box on the clinic website check form.</li>
@@ -107,7 +106,7 @@ export function LegalPage({ type }) {
         <p>Clinic website check details are kept for up to six months after our last contact. If you asked for website tips, we keep those details until you unsubscribe.</p>
         <p>Web3Forms records are set to expire after 90 days; automatic deletion may take a few more days. Enquiry emails are kept for up to six months after our last contact. A dashboard history limit is not a deletion period.</p>
         <h2>Browser storage</h2>
-        <p>This website does not use advertising pixels or add analytics scripts. It may remember your theme choice on your device. A currency-preference cookie (lf_currency) lasts for 30 days. We use a country code supplied by our host to suggest a currency on your first visit. You can change it in the quote form. Other unsent form answers stay in the open page and are not saved by the website when you leave or refresh it. Hosting and security providers may use necessary technical storage.</p>
+        <p>This website does not use advertising pixels or add analytics scripts. It may remember your theme choice on your device. Earlier versions set a currency-preference cookie (lf_currency), which expires after 30 days and is no longer used. Unsent form answers stay in the open page and are not saved by the website when you leave or refresh it. Hosting and security providers may use necessary technical storage.</p>
         <h2>Your privacy choices</h2>
         <p>You can ask to see or correct your personal information, request deletion where applicable, or object to its use. Email <a href="mailto:contact@lefondstudio.co.za">contact@lefondstudio.co.za</a>. We may ask for enough information to confirm that the request is yours.</p>
         <p>You can also contact South Africa’s Information Regulator at <a href="mailto:enquiries@inforegulator.org.za">enquiries@inforegulator.org.za</a> or use its <a href="https://inforegulator.org.za/complaints/" target="_blank" rel="noopener noreferrer">complaints process</a>.</p>

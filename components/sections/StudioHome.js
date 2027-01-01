@@ -6,7 +6,7 @@ import { faqSchema } from "@/lib/seo";
 import { Icon } from "@/components/ui/Icon";
 import { FlutedGlass } from "@/components/ui/FlutedGlass";
 import { ContactButton } from "@/components/ui/ContactButton";
-import { EnquiryForm } from "@/components/ui/EnquiryForm";
+import { contact } from "@/lib/contact";
 import { ServiceStack } from "./ServiceStack";
 
 const services = [
@@ -31,8 +31,8 @@ const faqs = [
   ["Do I need a new website?", "Not always. We review your current site first. Some problems need small changes; others need a redesign."],
   ["Can you help us get more enquiries?", "We make your services clear and help customers contact you. Enquiries also depend on how many people visit and what your business offers."],
   ["How long does a project take?", "A focused landing page can take around 10 business days. Larger projects depend on the work and content needed. We agree the timeline upfront."],
-  ["Do you work with businesses outside South Africa?", "Yes. We work remotely, and you can share your budget in ZAR, USD, GBP or EUR."],
-  ["How do we get started?", "Have a website? Request a free audit and we’ll email you our feedback. Need a new one? Request a quote."],
+  ["Do you work with businesses outside South Africa?", "Yes. We work remotely, and we can quote in ZAR, USD, GBP or EUR."],
+  ["How do we get started?", "Have a website? Request a free audit and we’ll email you our feedback. Need a new one? Send us a WhatsApp."],
 ];
 const process = [
   ["Discover", "Tell us how your business works and what you need."],
@@ -68,7 +68,7 @@ export function StudioHome() {
             <FlutedGlass />
             <h1>Make it easy for customers to <em>say yes.</em></h1>
             <p className="hero-support">New websites and redesigns for clinics, trades and local service businesses.</p>
-            <div className="hero-primary-actions"><div className="actions"><ContactButton channel="audit" /><Link className="button hero-quote" href="/#quote">Get a Quote</Link></div></div>
+            <div className="hero-primary-actions"><div className="actions"><ContactButton channel="audit" /><a className="button hero-quote" href={contact.quoteUrl}>Get a Quote on WhatsApp</a></div></div>
           </div>
         </div>
       </section>
@@ -104,9 +104,7 @@ export function StudioHome() {
       </div></section>
 
       <Section id="quote" title="Tell us what you need.">
-        <div className="quote-layout quote-layout-form-only">
-          <EnquiryForm />
-        </div>
+        <div className="quote-whatsapp"><p>Send a WhatsApp about your business and what you need. We’ll reply within 24 hours.</p><ContactButton channel="quote" /></div>
       </Section>
 
       <Section id="faq" title="Good questions. Clear answers.">

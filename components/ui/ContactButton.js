@@ -10,7 +10,7 @@ export function ContactButton({
     booking: "Book a Discovery Call",
     whatsapp: "WhatsApp",
     email: "Email",
-    quote: "Get a Quote",
+    quote: "Get a Quote on\u00a0WhatsApp",
     audit: "Get a Free Website Audit",
     clinicCheck: "Get the free clinic\u00a0checklist",
   };
@@ -18,7 +18,7 @@ export function ContactButton({
     booking: contact.bookingUrl,
     whatsapp: contact.whatsappUrl,
     email: `mailto:${contact.email}`,
-    quote: "/#quote",
+    quote: contact.quoteUrl,
     audit: contact.auditUrl,
     clinicCheck: contact.clinicCheckUrl,
   };

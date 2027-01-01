@@ -23,9 +23,9 @@ export default function RedesignCostGuide() {
       <p>Before replacing pages, list their current addresses. Agree which pages stay and where changed addresses should lead. This helps visitors follow old links after launch. Include migration planning in the scope before work begins.</p>
       <h3>Integrations</h3><p>Booking tools, payment services and business systems can need extra setup. Confirm what each connection must do. Check software fees, access requirements and who maintains the connection after launch. A link to an existing tool may be enough for a simpler project.</p>
       <h2>2. Choose a useful budget range.</h2>
-      <p>These are the planning bands in our quote form. Choose the one you are comfortable discussing. We use it to suggest a suitable scope. Your written quote confirms the actual price, payment currency and agreed work.</p>
+      <p>These are our planning bands. Tell us which one you are comfortable discussing when you message us. We use it to suggest a suitable scope. Your written quote confirms the actual price, payment currency and agreed work.</p>
       {[["ZAR", "South African rand"], ["USD", "US dollars"], ["GBP", "British pounds"]].map(([currency, label]) => <div key={currency}><h3>{label} ({currency})</h3><p>{budgetOptions[currency].slice(0, -1).join(" / ")}</p></div>)}
-      <p>These bands are not live currency conversions. A larger budget can allow for more pages, content or connected tools. A smaller budget may suit focused improvements. If you are unsure, choose “I need help with my budget” and describe the problem.</p>
+      <p>These bands are not live currency conversions. A larger budget can allow for more pages, content or connected tools. A smaller budget may suit focused improvements. If you are unsure, tell us you need help with your budget and describe the problem.</p>
       <h2>3. What should a quote include?</h2>
       <p>Look for a clear list of pages, layouts and features. Check whether writing, image preparation and content entry are included. Ask how many review rounds are allowed and who signs off the work.</p>
       <p>The quote should explain the timeline, payment stages and what you need to supply. It should also cover mobile checks, form testing, redirects, launch support and handover. Ask which of these apply to your project.</p>
