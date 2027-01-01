@@ -4,6 +4,7 @@ import { ProjectCards } from "./ProjectCards";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { faqSchema } from "@/lib/seo";
 import { Icon } from "@/components/ui/Icon";
+import { FlutedGlass } from "@/components/ui/FlutedGlass";
 import { ContactButton } from "@/components/ui/ContactButton";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { ServiceStack } from "./ServiceStack";
@@ -70,11 +71,14 @@ export function StudioHome() {
   return (
     <div className="sf-home">
       <JsonLd data={faqSchema(faqs)} />
-      <section className="sf-hero sf-wide sf-hero-text-only" id="hero">
+      <section className="sf-hero sf-wide sf-hero-text-only sf-hero-glass" id="hero">
         <div className="sf-hero-copy">
-          <h1>Make it easy for customers to <em>say yes.</em></h1>
-          <p className="hero-support">New websites and redesigns for clinics, trades and local service businesses.</p>
-          <div className="hero-primary-actions hero-single-action"><div className="actions"><ContactButton channel="audit" /></div><Link className="text-link" href="/#quote">Get a Quote</Link></div>
+          <div className="hero-stage" data-glass-stage>
+            <FlutedGlass />
+            <h1>Make it easy for customers to <em>say yes.</em></h1>
+            <p className="hero-support">New websites and redesigns for clinics, trades and local service businesses.</p>
+            <div className="hero-primary-actions"><div className="actions"><ContactButton channel="audit" /><Link className="button hero-quote" href="/#quote">Get a Quote</Link></div></div>
+          </div>
           <div className="hero-intro">
             <p>Your website should show what you do and how to reach you. We’re based in East London, South Africa, and work with businesses here and abroad.</p>
             <div className="hero-actions">
