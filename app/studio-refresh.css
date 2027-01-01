@@ -68,7 +68,6 @@ h1, h2, h3, h4 { font-weight: 500; }
 .sf-benefits .benefit-form li { border-bottom: 1px solid #10283b26; padding: 10px 0; line-height: 1.4; }
 .sf-benefits article > a { display: flex; gap: 14px; align-items: center; font-size: 16px; padding-top: 20px; }
 .sf-benefits article > a svg { background: #e6f1fa9c; padding: 8px; width: 32px; height: 32px; border-radius: 50%; }
-#problem { background: var(--surface); border-radius: 48px; }
 .sf-comparison { margin-top: 50px; gap: 24px; }
 .sf-comparison > div { background: var(--bg); border-radius: 32px; padding: 40px; }
 .sf-comparison > div:nth-child(2) { background: var(--tertiary); }
@@ -231,7 +230,7 @@ h1, h2, h3, h4 { font-weight: 500; }
   .sf-benefits h3 { font-size: 30px; }
   .sf-benefits p { font-size: 17px; }
   .sf-benefits .benefit-form { margin: 24px 0; }
-  #problem, #ai, #investment { border-radius: 28px; }
+  #ai, #investment { border-radius: 28px; }
   .sf-comparison, .sf-editorial, .care-paths, .sf-process { grid-template-columns: 1fr; }
   .sf-comparison > div { padding: 28px; }
   .sf-comparison h3 { font-size: 35px; }
@@ -589,9 +588,6 @@ h1, h2, h3, h4 { font-weight: 500; }
 .footer { background: var(--ink); }
 
 /* Keep the problem introduction together and the quote form centred. */
-#problem .sf-heading { margin-bottom: 14px; }
-#problem .sf-heading h2 { margin-bottom: 0; }
-#problem .pricing-intro { margin-top: 0; }
 #quote .quote-layout-form-only { grid-template-columns: minmax(0, 1fr); max-width: 900px; margin-inline: auto; }
 
 /* Direct quote requests and a separate short website audit form. */

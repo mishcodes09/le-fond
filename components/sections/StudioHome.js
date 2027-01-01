@@ -51,21 +51,12 @@ const industries = [
   ["Orthotic practices", "/orthotics-website-design"],
 ];
 
-function List({ items }) {
-  return <ul>{items.map(item => <li key={item}>{item}</li>)}</ul>;
-}
 function Section({ id, title, children }) {
   return <section className="sf-section" id={id}><div className="sf-container"><div className="sf-heading"><h2>{title}</h2></div>{children}</div></section>;
 }
 function Actions() {
   return <div className="actions"><ContactButton channel="audit" /><ContactButton channel="quote" secondary /></div>;
 }
-const search = [
-  ["Clear service\u00a0pages", "Each main service gets its own page, written in words customers use."],
-  ["Accurate business details", "Your name, address, phone number and hours match everywhere they appear."],
-  ["Google Business Profile", "We help you check that your profile is complete and links to the right pages."],
-  ["Pages search engines can read", "Clear headings, page titles and structure show what each page is about."],
-];
 
 export function StudioHome() {
   return (
@@ -91,32 +82,11 @@ export function StudioHome() {
         <div className="sf-industry-pills">{industries.map(([name, href]) => <Link key={name} href={href}>{name}<Icon name="arrowUpRight" /></Link>)}</div>
       </Section>
 
-      <section className="sf-about" id="about-le-fond"><div className="hero-intro">
-        <p>Your website should show what you do and how to reach you. We’re based in East London, South Africa, and work with businesses here and abroad.</p>
-        <div className="hero-actions">
-          <a className="sf-small-link" href="#how-it-works">See How We Work <Icon name="arrowUpRight" /></a>
-        </div>
-      </div></section>
-
       <Section id="services" title="A clear website. An easier next step.">
         <ServiceStack services={services} />
         <div className="related-links"><Link href="/website-redesign">Website redesign services</Link><Link href="/pricing">What affects website redesign cost?</Link></div>
       </Section>
 
-
-      <Section id="problem" title="Is your website making things harder?">
-        <p className="pricing-intro">Customers leave when they can’t find what they need.</p>
-        <div className="sf-comparison">
-          <div><h3>What gets in the way.</h3><List items={["Unclear services", "Hard-to-find information", "No simple way to call or request a\u00a0quote"]} /></div>
-          <div><h3>Make it easy to choose you.</h3><List items={["Clear service information", "Helpful answers", "Easy ways to get in touch"]} /></div>
-        </div>
-      </Section>
-
-      <Section id="get-found" title="Get found on Google and in AI answers.">
-        <p className="pricing-intro">Search engine optimisation (SEO) helps Google understand your website. Answer engine optimisation (AEO) makes your information easier for AI tools to read and use. Both start with clear, accurate pages.</p>
-        <div className="sf-process">{search.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
-        <p className="section-note">Google and AI tools decide what they show. We can’t promise rankings or AI mentions.</p>
-      </Section>
 
       <div className="sf-container"><div className="sf-callout">
         <h2>See your website as a new customer does.</h2>
